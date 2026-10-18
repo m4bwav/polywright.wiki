@@ -23,4 +23,4 @@ The scene, the counts and a watertight print tile come back in one object (abrid
 - [FAQ](FAQ): Blender, GPUs, MCP servers, licences, Google tiles, other operating systems.
 - [Development](Development): tests, CI, how a release is made.
 
-Elsewhere: the [README](https://github.com/m4bwav/polywright#readme), the [CHANGELOG](https://github.com/m4bwav/polywright/blob/main/CHANGELOG.md), the [releases](https://github.com/m4bwav/polywright/releases) and the [issues](https://github.com/m4bwav/polywright/issues). The current release is 0.2.0 (2026-10-17).
+Elsewhere: the [README](https://github.com/m4bwav/polywright#readme), the [CHANGELOG](https://github.com/m4bwav/polywright/blob/main/CHANGELOG.md), the [releases](https://github.com/m4bwav/polywright/releases) and the [issues](https://github.com/m4bwav/polywright/issues). The current release is 0.2.1 (2026-10-17).

@@ -1,4 +1,4 @@
-Every `pw.py` command with output from a real run of 0.2.0 on Windows 11 with Blender 5.2.1 (the [verification program](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-17-wiki-verify.py) and its [saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-17-wiki-verify.out.txt)). Each command prints one JSON object. Timings are replaced with `"<s>"`. The examples build on each other: `place` makes `park/`, which the later commands read. The test meshes in the later sections (a block, a leaning box, a box figure, a spear) are small STL files the program writes first.
+Every `pw.py` command with output from a real run of 0.2.1 on Windows 11 with Blender 5.2.1 (the [verification program](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-17-wiki-verify.py) and its [saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-17-wiki-verify.out.txt)). Each command prints one JSON object. Timings are replaced with `"<s>"`. The examples build on each other: `place` makes `park/`, which the later commands read. The test meshes in the later sections (a block, a leaning box, a box figure, a spear) are small STL files the program writes first.
 
 Exit codes: 0 when the command did what it was asked, 1 when it failed or a check failed, 2 for a usage error (a bad argument, an unknown target). `ok: false` always comes with an `error` or a list of `problems`.
 
@@ -434,8 +434,9 @@ python pw.py check park/scene.glb --target game-roblox --real-size-m 110
  ],
  "advice": [
   "20,000 triangles per mesh (create.roblox.com specifications, checked 2026-10-11; vendors quote 21,000, test the importer). Split bigger models into several MeshParts.",
-  "One material per mesh; SurfaceAppearance takes colour, normal (OpenGL, Y+), roughness, metalness. Texture size limit unverified (historically 1024 px).",
-  "1 stud = 0.28 m: a 1.8 m person is about 6.4 studs. Export in metres and scale in Studio, or scale by 1/0.28 before export.",
+  "One material per mesh; SurfaceAppearance takes colour, normal (OpenGL, Y+), roughness, metalness and an optional emissive mask (create.roblox.com surface-appearance, checked 2026-10-17).",
+  "Textures upload up to 4096 px, but Roblox's budget tops out at 1024 px per map (about 256 px per 2x2x2 studs); rigid-accessory non-colour maps at most 256 px (create.roblox.com texture-specifications and rigid-accessory specifications, checked 2026-10-17).",
+  "1 stud = 0.28 m: a 1.8 m person is about 6.4 studs. Model in studs (Blender Unit System None) or set the Importer's Scale Unit to the file's unit; FBX: Apply Scalings = FBX Unit Scale, Add Leaf Bones off (create.roblox.com blender and importer pages, checked 2026-10-17).",
   "At most 4 bone influences per vertex, root joint at the origin, no zero-thickness surfaces. CollisionFidelity Box or Hull for props."
  ],
  "inspect": {
@@ -694,7 +695,7 @@ python pw.py check fin.stl --target print-fdm --no-thickness
   {
    "rule": "min_feature",
    "status": "unchecked",
-   "detail": "not measured (needs Blender): render it and look for parts thinner than 0.9 mm"
+   "detail": "skipped (--no-thickness): render it and look for parts thinner than 0.9 mm"
   }
  ],
  "advice": [
@@ -724,7 +725,7 @@ python pw.py check fin.stl --target print-fdm --no-thickness
 
 Exit code 0.
 
-The detail says "needs Blender" here although Blender was found; it is the same text the row prints when no Blender is installed.
+Since 0.2.1 the detail says the pass was skipped; 0.2.0 printed "not measured (needs Blender)" here although Blender was found.
 
 ## convert
 
@@ -919,10 +920,10 @@ Exit code 0.
 
 ## printable
 
-The park's game version made printable. In 0.2.0 this open terrain sheet needs `--hollow`: without it the new hollow-shell fill breaks the solid ([Errors and edge cases](Errors-and-Edge-Cases#a-terrain-sheet-made-printable-without---hollow)).
+The park's game version made printable. In 0.2.0 this open terrain sheet needed `--hollow`; 0.2.1 gives the same watertight solid without it ([Errors and edge cases](Errors-and-Edge-Cases#a-terrain-sheet-in-020-fixed-in-021)).
 
 ```sh
-python pw.py printable park/roblox.glb park/solid.stl --size-mm 60 --wall-mm 1.2 --hollow
+python pw.py printable park/roblox.glb park/solid.stl --size-mm 60 --wall-mm 1.2
 python pw.py check park/solid.stl --target print-fdm
 ```
 
@@ -1074,7 +1075,7 @@ The solid is the same as in 0.1.2, but the check now measures its walls. Most of
 
 ### Filling a hollow shell
 
-Image-to-3D models (TRELLIS.2 among them) often arrive as thin double-walled shells: `printable` used to turn them into hollow solids with walls of 0.3 to 0.5 mm. Since 0.2.0 it seals openings up to `--seal-mm` (1 mm), floods the outside and fills whatever the outside cannot reach; `--hollow` keeps the old behaviour. The test mesh is a 20 mm box with 0.3 mm walls and air inside, open to the outside through a 0.6 mm slot in its lid.
+Image-to-3D models (TRELLIS.2 among them) often arrive as thin double-walled shells: `printable` used to turn them into hollow solids with walls of 0.3 to 0.5 mm. Since 0.2.0 it seals openings up to `--seal-mm` (1 mm), floods the outside and fills whatever the outside cannot reach; `--hollow` keeps the old behaviour. Since 0.2.1 the fill leaves solid models and terrain slabs alone: 0.2.0 counted a solid's own inside as air and could leave it open. The test mesh is a 20 mm box with 0.3 mm walls and air inside, open to the outside through a 0.6 mm slot in its lid.
 
 ```sh
 python pw.py printable shell.stl shell-filled.stl --size-mm 20 --base-cut-mm 0 --no-planar --voxel-mm 0.1
@@ -1091,7 +1092,7 @@ python pw.py printable shell.stl shell-hollow.stl --size-mm 20 --base-cut-mm 0 -
   "scaled x1 to 20.0 mm (longest)",
   "open surface: solidified 1.00 mm inward",
   "voxel remesh 0.100 mm",
-  "hollow shell: filled 7076 mm3 the outside cannot reach (seal 1.00 mm, 0.087 mm cells)"
+  "hollow shell: filled 7003 mm3 the outside cannot reach (seal 1.00 mm, 0.087 mm cells)"
  ],
  "tris": 400000,
  "dims_mm": [
@@ -1481,7 +1482,7 @@ python pw.py turnaround figure.stl --out turn2 --views top
 {
  "ok": false,
  "error": "ValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)",
- "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1924, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1501, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
+ "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1927, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1504, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
  "action": "turnaround",
  "blender": "5.2.1 LTS",
  "seconds": "<s>"
@@ -1597,7 +1598,7 @@ python pw.py lineup --layout layout.json --out lineup --preview
   "a1",
   "b1"
  ],
- "next": "Read colour.png: who stands where, every marking readable, nothing cut by the frame. colour.png is a guide frame at 0 (H3 guides). Do not run the looped depth video as a control over moving action: the figures freeze on their spots and double (comfyui-gen L-134)"
+ "next": "Read colour.png: who stands where, every marking readable, nothing cut by the frame. colour.png is a guide frame at 0 (H3 guides). Do not run the looped depth video as a control over moving action: the figures freeze on their spots and double"
 }
 ```
 

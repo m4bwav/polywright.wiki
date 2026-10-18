@@ -58,7 +58,7 @@ python pw.py printable raw.glb figure.stl --size-mm 100 --size-axis height
 python pw.py check figure.stl --target print-fdm
 ```
 
-On that figure (development log, 2026-10-17) the volume went from 1.76 to 3.43 cm3 and the thin share from 74% to 4.8%. Smaller seals left more of it hollow: 0.25 mm left 51% thin, 0.5 mm left 27%. `steps` in the output names the fill ("hollow shell: filled ..."); the [Commands](Commands#filling-a-hollow-shell) page shows it on a test box. Keep `--hollow` for open surfaces such as terrain ([Errors and edge cases](Errors-and-Edge-Cases#a-terrain-sheet-made-printable-without---hollow)).
+On that figure (development log, 2026-10-17) the volume went from 1.76 to 3.43 cm3 and the thin share from 74% to 4.8%. Smaller seals left more of it hollow: 0.25 mm left 51% thin, 0.5 mm left 27%. `steps` in the output names the fill ("hollow shell: filled ..."); the [Commands](Commands#filling-a-hollow-shell) page shows it on a test box. In 0.2.0 terrain and other open surfaces needed `--hollow`; since 0.2.1 they do not ([Errors and edge cases](Errors-and-Edge-Cases#a-terrain-sheet-in-020-fixed-in-021)).
 
 ## An army blockout for AI video
 

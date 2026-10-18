@@ -14,6 +14,19 @@ polywright is seven agent skills that share one command-line tool. An agent load
 
 The hub (`polywright`) takes a request no sibling clearly owns and hands over. The siblings use the hub's `scripts/pw.py`, so install all seven together.
 
+## Reference pages added in 0.2.1
+
+Each is the 3D artist's side of a subject another plugin covers from its own side, and each skill's `SKILL.md` points at its page:
+
+| Skill | Page | Covers |
+|---|---|---|
+| `polywright-finish` | [references/web-threejs.md](https://github.com/m4bwav/polywright/blob/main/skills/polywright-finish/references/web-threejs.md) | Building, texturing, baking and compressing a GLB for a web page; the runtime side is [threewright](https://github.com/m4bwav/threewright)'s |
+| `polywright-finish` | [references/roblox.md](https://github.com/m4bwav/polywright/blob/main/skills/polywright-finish/references/roblox.md) | Style, texture sizes, the emissive mask, studs and the importer's Scale Unit; placing the model in a game is [roblox-agent](https://github.com/m4bwav/roblox-agent)'s |
+| `polywright-finish` | [references/unity.md](https://github.com/m4bwav/polywright/blob/main/skills/polywright-finish/references/unity.md) | Formats, export from Blender, LOD Groups; the editor side is [unity-agent](https://github.com/m4bwav/unity-agent)'s |
+| `polywright` | [references/film-and-video.md](https://github.com/m4bwav/polywright/blob/main/skills/polywright/references/film-and-video.md) | Models and blockouts built from the shot's cameras, with passes a video model can read; the director's side is [cinewright](https://github.com/m4bwav/cinewright)'s |
+| `polywright-references` | [references/images-for-3d.md](https://github.com/m4bwav/polywright/blob/main/skills/polywright-references/references/images-for-3d.md) | What each image-to-3D generator needs from a picture, and what to fix in the picture rather than the mesh |
+| `polywright-print` | [references/supports-and-slicing.md](https://github.com/m4bwav/polywright/blob/main/skills/polywright-print/references/supports-and-slicing.md) | Orientation, supports, splitting and slicing from the modeller's side |
+
 ## What every skill does the same way
 
 - It reads its `evergreen.json` first. When the research is past its due date, the skill says so, does the task, then refreshes its research from dated sources.

@@ -1,4 +1,4 @@
-Every error here came from a real run of 0.2.0 ([the saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-17-wiki-verify.out.txt)). `pw.py` never prints a bare traceback: an unexpected exception becomes `{"ok": false, "error": "<Type>: <message>"}` with exit code 1.
+Every error here came from a real run of 0.2.1 ([the saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-17-wiki-verify.out.txt)). `pw.py` never prints a bare traceback: an unexpected exception becomes `{"ok": false, "error": "<Type>: <message>"}` with exit code 1.
 
 ## A file that is not there
 
@@ -147,50 +147,13 @@ Exit code 1.
 
 `exit_code` 3 is Blender's: `pw.py` runs it with `--python-exit-code 3`, because without that flag Blender exits 0 after a Python error.
 
-## A terrain sheet made printable without --hollow
+## A terrain sheet in 0.2.0 (fixed in 0.2.1)
 
-A known problem in 0.2.0, found by the wiki's verification run. `printable` now runs a hollow-shell fill by default, meant for image-to-3D shells. On an open surface such as a terrain sheet it reports filling 2,935 mm3 that the outside cannot reach, the planar dissolve is then dropped as breaking the solid, and the result has open edges and a volume of 0. The same command gave a watertight 2.28 cm3 solid in 0.1.2, and gives it again with `--hollow` ([Commands](Commands#printable)).
+In 0.2.0, `printable` ran its new hollow-shell fill on solid models and terrain slabs too. On the park's terrain sheet ([Commands](Commands#printable)) it reported filling 2,935 mm3 that the outside could not reach, dropped the planar dissolve as breaking the solid, and wrote 393,549 triangles with 2 boundary edges, 1 non-manifold edge and a volume of 0. It exited 1 while the JSON said `"ok": true`. The wiki's verification run found it; the workaround was `--hollow`.
 
-```sh
-python pw.py printable park/roblox.glb park/solid-filled.stl --size-mm 60 --wall-mm 1.2
-```
+Fixed in 0.2.1: only air the outside reaches through the gaps counts, and the same command gives the watertight solid of 0.1.2 again (4,610 triangles, 2.28 cm3, exit 0), with or without `--hollow` ([Versions and upgrading](Versions-and-Upgrading#from-020-to-021)).
 
-```text
-{
- "out": {
-  "path": "park\\solid-filled.stl",
-  "bytes": 19677534
- },
- "steps": [
-  "scaled x0.5404 to 60.0 mm (longest)",
-  "open surface: solidified 1.20 mm inward",
-  "voxel remesh 0.120 mm",
-  "hollow shell: filled 2935 mm3 the outside cannot reach (seal 1.00 mm, 0.114 mm cells)",
-  "flat base: clamped below 0.60 mm",
-  "planar dissolve not kept (it broke the solid)"
- ],
- "tris": 393549,
- "dims_mm": [
-  59.987,
-  60.0,
-  4.284
- ],
- "boundary_edges": 2,
- "non_manifold_edges": 1,
- "parts": 1,
- "volume_cm3": 0.0,
- "watertight": false,
- "ok": true,
- "action": "printable",
- "blender": "5.2.1 LTS",
- "seconds": "<s>",
- "next": "render it (pw.py render) and compare with the source; then check --target print-fdm; slicer last"
-}
-```
-
-Exit code 1.
-
-`ok` is true while the exit code is 1: `printable` exits 1 whenever the result is not watertight. Read `watertight` and the exit code, not `ok`. Pass `--hollow` for terrain, sheets and other open surfaces.
+`printable` still exits 1 whenever its result is not watertight, and `ok` can be true at the same time: read `watertight` and the exit code, not `ok`.
 
 ## A video size the model cannot take
 
@@ -220,7 +183,7 @@ python pw.py turnaround figure.stl --out turn2 --views top
 {
  "ok": false,
  "error": "ValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)",
- "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1924, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1501, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
+ "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1927, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1504, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
  "action": "turnaround",
  "blender": "5.2.1 LTS",
  "seconds": "<s>"
@@ -233,10 +196,9 @@ Exit code 1.
 
 A failed check exits 1 with `status: fail`; see [How checks decide](How-Checks-Decide#reading-a-result).
 
-## Known limits in 0.2.0
+## Known limits in 0.2.1
 
-- `printable` breaks open surfaces (terrain sheets) unless `--hollow` is passed ([above](#a-terrain-sheet-made-printable-without---hollow)).
-- `check` measures wall thickness only when Blender is found; otherwise `min_feature` is `unchecked`. With `--no-thickness` the row says "needs Blender" even when Blender is there.
+- `check` measures wall thickness only when Blender is found; otherwise `min_feature` is `unchecked` with "needs Blender". With `--no-thickness` it is `unchecked` with "skipped (--no-thickness)" (0.2.0 said "needs Blender" there too).
 - `printable` makes one solid by voxel remeshing, which softens sharp detail finer than the voxel (size/500 by default); `--voxel-mm` sets it. Its hollow-shell fill also fills grooves narrower than `--seal-mm`.
 - `place` paints ground by land use without textures. Roof shapes other than gabled, hipped, pyramidal and skillion are mapped to the nearest of those, and a footprint far from a rectangle keeps a flat roof (11 of 82 roofs in the old-town test of 2026-10-17). That old town's print tile came out of the union's voxel fallback with 62 non-manifold edges, with or without roofs (development log).
 - `crowd` was tested driving MiniMax H3; Wan VACE and Wan Fun Control, its default sizes' target, are untested.

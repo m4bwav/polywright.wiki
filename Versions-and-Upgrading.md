@@ -2,17 +2,32 @@ All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/rele
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 0.2.1 | 2026-10-17 | `printable` no longer runs its hollow-shell fill on solid models and terrain slabs (0.2.0's regression on open surfaces); `check --no-thickness` says the pass was skipped; new reference pages in four skills (web and three.js, Roblox, Unity, film and AI video, images for image-to-3D, supports and slicing) |
 | 0.2.0 | 2026-10-17 | new commands for AI video: `crowd` (army blockouts), `turnaround`, `mark` and `lineup` (real figures as video references), `match` (a model rendered from a picture's camera); `place` builds roof shapes, `min_height` and building parts; `check` measures wall thickness for print targets; `printable` fills hollow image-to-3D shells (`--seal-mm`, `--hollow`); `convert --level` and `--tilt-deg`; `manifest --review`; `bpy` takes its options after the script name; `tests/run_evals.py` |
 | 0.1.2 | 2026-10-11 | `printable` no longer crushes an open surface lying on the ground; its planar dissolve takes seconds and is kept only when it watertightly halves the faces; `gen --workflow` takes editor-format workflows and ComfyUI templates as they are, prints ComfyUI's `node_errors` when a graph is rejected, and has `--save-api`; `--version` prints the real version |
 | 0.1.1 | 2026-10-11 | skill descriptions say when to fire (trigger tests went from 17 to 23 of 28); `printable` merges coplanar faces after the remesh; `--no-planar` |
 | 0.1.0 | 2026-10-11 | first release: seven skills and `pw.py` |
+
+## From 0.2.0 to 0.2.1
+
+No command or option changed. Two outputs did:
+
+- `printable` on an open surface (a terrain sheet) is watertight again without `--hollow`: the park on [Commands](Commands#printable) gives 4,610 triangles and 2.28 cm3, as in 0.1.2. `--hollow` still works and gives the same solid:
+
+```sh
+python pw.py printable park/roblox.glb park/solid-hollow.stl --size-mm 60 --wall-mm 1.2 --hollow
+```
+
+- `check --no-thickness` reports `min_feature` as "skipped (--no-thickness)" instead of "not measured (needs Blender)".
+
+The image-to-3D shell on [Commands](Commands#filling-a-hollow-shell) is still filled; its fill reads 7,003 mm3 where 0.2.0 read 7,076, with the same volume. `check` against `game-roblox` gives new advice lines (texture sizes, the emissive mask, studs and the importer's Scale Unit).
 
 ## From 0.1.2 to 0.2.0
 
 No command or option was removed, and asset folders need no change. What can change for a run that worked in 0.1.2:
 
 - `check` against `print-fdm` or `print-resin` now measures wall thickness when Blender is found, so a model that passed can now warn. The park tile on [Commands](Commands#printable) went from `pass` to `warn`: most of its surface is a sheet thinner than 0.9 mm. `--no-thickness` gives the old row (`unchecked`).
-- `printable` fills hollow shells by default. For image-to-3D figures that is the point; for an open surface (a terrain sheet) it breaks the result, which is no longer watertight and exits 1. Pass `--hollow` to get the 0.1.2 output ([Errors and edge cases](Errors-and-Edge-Cases#a-terrain-sheet-made-printable-without---hollow)).
+- `printable` fills hollow shells by default. For image-to-3D figures that is the point. In 0.2.0 it also broke an open surface (a terrain sheet) unless `--hollow` was passed: the result was not watertight and exited 1. 0.2.1 fixed that ([Errors and edge cases](Errors-and-Edge-Cases#a-terrain-sheet-in-020-fixed-in-021)).
 - `place` builds roofs from `roof:shape` and replaces outlines that have `building:part` areas, so buildings of an old scene can change height and shape; `counts.roofs` is new in its output.
 - `bpy SCRIPT --timeout 60` gave `--timeout 60` to the script in 0.1.2; it now goes to `pw.py`. Put script arguments after `--`.
 - `gen` without a reachable host adds a `next` line naming `--host` and `POLYWRIGHT_COMFYUI`.

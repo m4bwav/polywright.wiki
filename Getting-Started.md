@@ -12,7 +12,7 @@ Not run by the wiki's verification program; the plugin was installed from a loca
 
 ## As plain skills
 
-Download `polywright-0.2.0.zip` from the [release](https://github.com/m4bwav/polywright/releases/tag/v0.2.0), or clone the repository, and link every folder under `skills/` into your agent's skills folder: `~/.claude/skills` (Claude Code), `~/.agents/skills` (Copilot CLI and others), `~/.copilot/skills` (VS Code Copilot). Keep all seven together: the siblings run the hub's `skills/polywright/scripts/pw.py`. The README has the junction and symlink loops for Windows and for macOS and Linux. Only Claude Code was tested.
+Download `polywright-0.2.1.zip` from the [release](https://github.com/m4bwav/polywright/releases/tag/v0.2.1), or clone the repository, and link every folder under `skills/` into your agent's skills folder: `~/.claude/skills` (Claude Code), `~/.agents/skills` (Copilot CLI and others), `~/.copilot/skills` (VS Code Copilot). Keep all seven together: the siblings run the hub's `skills/polywright/scripts/pw.py`. The README has the junction and symlink loops for Windows and for macOS and Linux. Only Claude Code was tested.
 
 ## What pw.py needs
 
@@ -38,7 +38,7 @@ python pw.py --version
 prints:
 
 ```text
-0.2.0
+0.2.1
 ```
 
 Exit code 0.
