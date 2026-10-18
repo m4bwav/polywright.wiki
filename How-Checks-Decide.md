@@ -38,7 +38,7 @@ Exit code 0.
 | `single_part` | more than one separate part (warn) | print-fdm |
 | `forbid_unapplied_scale` | an object still has a scale other than 1 (warn) | roblox, unity, unreal, commerce |
 | `max_dims` | the size does not fit the box in any rotation | print-fdm (256 mm cube), print-resin |
-| `min_feature` | never measured: reported as `unchecked`, look at a render | print-fdm 0.9 mm, print-resin 0.3 mm |
+| `min_feature` | over 0.5% of the surface is thinner than the limit (warn); `unchecked` without Blender or with `--no-thickness` | print-fdm 0.9 mm, print-resin 0.3 mm |
 | `max_file_mb` | the file is bigger than the limit (warn) | web 10, ar 25, commerce 5 |
 | `real_scale` | with `--real-size-m X`: the longest side is more than 10%% off X | any |
 
@@ -111,7 +111,8 @@ The park scene from [Commands](Commands#check) against Roblox: under the triangl
   ],
   "max_image_px": 0,
   "backend": "blender",
-  "blender": "5.2.1 LTS"
+  "blender": "5.2.1 LTS",
+  "thickness": null
  }
 }
 ```
@@ -119,6 +120,18 @@ The park scene from [Commands](Commands#check) against Roblox: under the triangl
 Exit code 1.
 
 Fix by finishing for the target ([Commands](Commands#convert): `--join --uv`), or split the scene into one MeshPart per material. A generated fountain went from this failure to `pass` after `convert --size-m 1.0 --ground --center --max-tris 15000 --uv` (2026-10-11).
+
+## Wall thickness
+
+Since 0.2.0, targets with a `min_feature` rule (the two print targets) measure wall thickness when Blender is found. The method is the one Blender's 3D-Print Toolbox uses, written afresh. Points are spread over the surface by area. From each one a ray goes along the inward normal until it leaves the solid: the first hit on a face pointing the same way, stepping past up to eight faces that point back. The distance is the local wall thickness.
+
+- Points: `--thickness-samples` (20,000 by default), but at most four per triangle, so a 12-triangle block gets 48. On a 400,000-triangle figure the pass took about 6 seconds (development log, 2026-10-17).
+- Reach: a ray that finds no exit within four times the minimum counts as thick. When no ray finds one, `thinnest` and `p05` are `null`.
+- Verdict: `warn` when more than 0.5% of the surface (`thin_fraction` over 0.005) is thinner than the minimum, `pass` otherwise. A thin wall never fails a check.
+- `inspect.thickness` in the result holds `thin_fraction`, `thinnest`, `p05` (the 5th percentile), the point count and up to five `thin_spots`, each at least five minimums apart, with the position in the file's units.
+- Without Blender, or with `--no-thickness`, the row is `unchecked`: render the model and look for thin parts.
+
+A 20 mm block passes; the same block with a 0.5 mm fin beside it warns with 24% of the surface thin and the spots on the fin ([Commands](Commands#wall-thickness) has both outputs).
 
 ## Where the numbers come from
 

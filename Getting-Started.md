@@ -12,16 +12,17 @@ Not run by the wiki's verification program; the plugin was installed from a loca
 
 ## As plain skills
 
-Download `polywright-0.1.2.zip` from the [release](https://github.com/m4bwav/polywright/releases/tag/v0.1.2), or clone the repository, and link every folder under `skills/` into your agent's skills folder: `~/.claude/skills` (Claude Code), `~/.agents/skills` (Copilot CLI and others), `~/.copilot/skills` (VS Code Copilot). Keep all seven together: the siblings run the hub's `skills/polywright/scripts/pw.py`. The README has the junction and symlink loops for Windows and for macOS and Linux. Only Claude Code was tested.
+Download `polywright-0.2.0.zip` from the [release](https://github.com/m4bwav/polywright/releases/tag/v0.2.0), or clone the repository, and link every folder under `skills/` into your agent's skills folder: `~/.claude/skills` (Claude Code), `~/.agents/skills` (Copilot CLI and others), `~/.copilot/skills` (VS Code Copilot). Keep all seven together: the siblings run the hub's `skills/polywright/scripts/pw.py`. The README has the junction and symlink loops for Windows and for macOS and Linux. Only Claude Code was tested.
 
 ## What pw.py needs
 
 | Need | For | Without it |
 |---|---|---|
 | Python 3.9 or newer | everything | nothing runs |
-| Blender 4.5 or newer (5.2.1 LTS tested) | inspect in full, render, convert, lods, printable, union, bpy, the union step of place | inspect falls back to trimesh or a counts-only reader; the others report "Blender not found" |
+| Blender 4.5 or newer (5.2.1 LTS tested) | inspect in full, render, convert, lods, printable, union, bpy, the union step of place, check's wall thickness, crowd, turnaround, mark, lineup, match | inspect falls back to trimesh or a counts-only reader; `check` reports wall thickness as `unchecked`; the others report "Blender not found" |
 | trimesh | `3mf`, inspect without Blender | `3mf` reports what to install |
-| numpy and Pillow | `texture`, image padding in `gen` | `texture` reports what to install |
+| numpy and Pillow | `texture`, image padding in `gen`, `crowd`'s pose pass and contact sheet, `match --still` | `texture` reports what to install |
+| ffmpeg on `PATH` | the videos of `crowd` and `lineup --frames` | the PNG frames are written and the videos are reported as skipped |
 | a ComfyUI host with 3D models | `gen` | `gen` reports which hosts it tried |
 
 `pw.py` finds Blender through `POLYWRIGHT_BLENDER`, then `PATH`, then the usual install folders (Program Files on any drive and Steam on Windows, `/Applications` on macOS, snap, `/usr/bin` and `/opt` on Linux), newest first; only the Windows folders were tested. `POLYWRIGHT_BPY_PYTHON` points at a Python that can `import bpy` instead (the PyPI `bpy` wheel needs exactly Python 3.13 for Blender 5.2). `POLYWRIGHT_COMFYUI` lists ComfyUI hosts, comma-separated; the default is `http://127.0.0.1:8188`.
@@ -37,7 +38,7 @@ python pw.py --version
 prints:
 
 ```text
-0.1.2
+0.2.0
 ```
 
 Exit code 0.

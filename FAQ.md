@@ -1,10 +1,10 @@
 ## Do I need Blender?
 
-For most commands, yes: `inspect` (in full), `render`, `convert`, `lods`, `printable`, `union` and `bpy` run Blender in the background. Without it, `inspect` falls back to trimesh, or to a standard-library reader for GLB and binary STL that gives counts and size only. `new`, `manifest`, `check --list`, `place` (without its union step), `gen` and `texture` need no Blender. Blender 5.2.1 LTS was tested; `pw.py doctor` says what it found. See [Getting started](Getting-Started).
+For most commands, yes: `inspect` (in full), `render`, `convert`, `lods`, `printable`, `union` and `bpy` run Blender in the background, and so do the commands added in 0.2.0 (`crowd`, `turnaround`, `mark`, `lineup`, `match`) and `check`'s wall-thickness pass. Without it, `inspect` falls back to trimesh, or to a standard-library reader for GLB and binary STL that gives counts and size only. `new`, `manifest`, `check --list`, `place` (without its union step), `gen` and `texture` need no Blender. Blender 5.2.1 LTS was tested; `pw.py doctor` says what it found. See [Getting started](Getting-Started).
 
 ## Can it run without a GPU?
 
-Blender's Workbench renders, conversions and remeshing run on the CPU; GitHub's Linux runners have no GPU and run every Blender test with Mesa's software OpenGL ([Development](Development#ci)). Image-to-3D (`gen`) needs a ComfyUI host with a GPU, or a hosted service.
+Blender's Workbench renders, conversions and remeshing run on the CPU, and so do the Cycles renders of `crowd`, `turnaround` and `match` unless you pass `--gpu`; GitHub's Linux runners have no GPU and run every Blender test with Mesa's software OpenGL ([Development](Development#ci)). Image-to-3D (`gen`) needs a ComfyUI host with a GPU, or a hosted service.
 
 ## Why not just use a Blender MCP server?
 
@@ -12,7 +12,7 @@ Both Blender MCP servers (Blender Lab's official one and the community mcp-for-b
 
 ## Does a generated model come out ready for a game or a printer?
 
-No. Image-to-3D output is dense, often non-manifold, without UVs and at an arbitrary size. The fountain in [Recipes](Recipes#from-a-photo-to-a-game-prop-and-a-print) came out of Hunyuan3D-2 with 405,434 triangles and 3,048 non-manifold edges. `convert --size-m --max-tris --uv` makes a game version and `printable` a watertight solid; `check` says whether each meets its target.
+No. Image-to-3D output is dense, often non-manifold, without UVs and at an arbitrary size. The fountain in [Recipes](Recipes#from-a-photo-to-a-game-prop-and-a-print) came out of Hunyuan3D-2 with 405,434 triangles and 3,048 non-manifold edges. `convert --size-m --max-tris --uv` makes a game version and `printable` a watertight solid; `check` says whether each meets its target. Since 0.2.0 `printable` also fills the hollow double-walled shells TRELLIS.2 makes, and `convert --level` stands a leaning Pixal3D model upright ([Recipes](Recipes#a-printable-figure-from-image-to-3d)).
 
 ## Which image-to-3D models does it support?
 

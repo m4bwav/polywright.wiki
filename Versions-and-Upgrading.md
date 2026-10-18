@@ -2,9 +2,20 @@ All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/rele
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 0.2.0 | 2026-10-17 | new commands for AI video: `crowd` (army blockouts), `turnaround`, `mark` and `lineup` (real figures as video references), `match` (a model rendered from a picture's camera); `place` builds roof shapes, `min_height` and building parts; `check` measures wall thickness for print targets; `printable` fills hollow image-to-3D shells (`--seal-mm`, `--hollow`); `convert --level` and `--tilt-deg`; `manifest --review`; `bpy` takes its options after the script name; `tests/run_evals.py` |
 | 0.1.2 | 2026-10-11 | `printable` no longer crushes an open surface lying on the ground; its planar dissolve takes seconds and is kept only when it watertightly halves the faces; `gen --workflow` takes editor-format workflows and ComfyUI templates as they are, prints ComfyUI's `node_errors` when a graph is rejected, and has `--save-api`; `--version` prints the real version |
 | 0.1.1 | 2026-10-11 | skill descriptions say when to fire (trigger tests went from 17 to 23 of 28); `printable` merges coplanar faces after the remesh; `--no-planar` |
 | 0.1.0 | 2026-10-11 | first release: seven skills and `pw.py` |
+
+## From 0.1.2 to 0.2.0
+
+No command or option was removed, and asset folders need no change. What can change for a run that worked in 0.1.2:
+
+- `check` against `print-fdm` or `print-resin` now measures wall thickness when Blender is found, so a model that passed can now warn. The park tile on [Commands](Commands#printable) went from `pass` to `warn`: most of its surface is a sheet thinner than 0.9 mm. `--no-thickness` gives the old row (`unchecked`).
+- `printable` fills hollow shells by default. For image-to-3D figures that is the point; for an open surface (a terrain sheet) it breaks the result, which is no longer watertight and exits 1. Pass `--hollow` to get the 0.1.2 output ([Errors and edge cases](Errors-and-Edge-Cases#a-terrain-sheet-made-printable-without---hollow)).
+- `place` builds roofs from `roof:shape` and replaces outlines that have `building:part` areas, so buildings of an old scene can change height and shape; `counts.roofs` is new in its output.
+- `bpy SCRIPT --timeout 60` gave `--timeout 60` to the script in 0.1.2; it now goes to `pw.py`. Put script arguments after `--`.
+- `gen` without a reachable host adds a `next` line naming `--host` and `POLYWRIGHT_COMFYUI`.
 
 ## From 0.1.1 to 0.1.2
 

@@ -14,13 +14,13 @@ The scene, the counts and a watertight print tile come back in one object (abrid
 
 - [Getting started](Getting-Started): install the plugin or the skills, what `pw.py` needs, the first commands.
 - [The skills](The-Skills): what each of the seven skills owns and how often each fired in tests.
-- [Commands](Commands): every `pw.py` command with real output.
+- [Commands](Commands): every `pw.py` command with real output, including the AI-video commands of 0.2.0 (`crowd`, `turnaround`, `mark`, `lineup`, `match`).
 - [How checks decide](How-Checks-Decide): the targets, their budgets and sources, pass, warn and fail.
 - [The asset contract](The-Asset-Contract): the folder and `manifest.json` other plugins read.
 - [Errors and edge cases](Errors-and-Edge-Cases): every error a run showed, exit codes, known limits.
-- [Recipes](Recipes): a park into a game and a print, a photo into a game prop and a print, TRELLIS.2 and Pixal3D, a bpy script, textures.
+- [Recipes](Recipes): a park into a game and a print, a photo into a game prop and a print, TRELLIS.2 and Pixal3D, levelling Pixal3D output, a printable figure from image-to-3D, an army blockout for AI video, a bpy script, textures.
 - [Versions and upgrading](Versions-and-Upgrading): the releases and what changed.
 - [FAQ](FAQ): Blender, GPUs, MCP servers, licences, Google tiles, other operating systems.
 - [Development](Development): tests, CI, how a release is made.
 
-Elsewhere: the [README](https://github.com/m4bwav/polywright#readme), the [CHANGELOG](https://github.com/m4bwav/polywright/blob/main/CHANGELOG.md), the [releases](https://github.com/m4bwav/polywright/releases) and the [issues](https://github.com/m4bwav/polywright/issues). The current release is 0.1.2 (2026-10-11).
+Elsewhere: the [README](https://github.com/m4bwav/polywright#readme), the [CHANGELOG](https://github.com/m4bwav/polywright/blob/main/CHANGELOG.md), the [releases](https://github.com/m4bwav/polywright/releases) and the [issues](https://github.com/m4bwav/polywright/issues). The current release is 0.2.0 (2026-10-17).

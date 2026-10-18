@@ -8,7 +8,7 @@ How the repository is laid out, how to test a change, and how a release is made.
 | `skills/polywright/scripts/pw_bpy.py` | Its Blender half, run inside Blender (or a Python with the `bpy` module); never run by hand |
 | `skills/polywright/references/targets.json` | The budgets `pw.py check` reads, each with its source |
 | `skills/*/` | The seven skills and their companion files ([The skills](The-Skills)) |
-| `tests/` | `check_skills.py`, `test_pw.py`, `test_recipes.py` and fixtures |
+| `tests/` | `check_skills.py`, `test_pw.py`, `test_recipes.py`, `run_evals.py` and fixtures |
 | `scripts/budget.py` | The size budget |
 | `ai-docs/` | Handoff, log, decisions, research notes, and the wiki's verification program and output |
 
@@ -44,11 +44,26 @@ The Mesa packages are there because GitHub's Linux runners have no GPU: without 
 
 ## Testing the skills themselves
 
-Each skill's `evals/evals.json` holds trigger cases, decoys, an action case and an outcome case. They were run headless, one fresh Claude Code session per case (`claude -p "<prompt>" --output-format stream-json --verbose`), with the plugin installed, and graded on the trace: a call to the skill for a trigger, none for a decoy, the named `pw.py` command for an action case. Action cases run in a throwaway clone so nothing writes into the working repository. On Windows, start `claude` from Python through its full path (`shutil.which("claude")`): the bare name fails to launch the `.cmd` shim and every case looks like a miss.
+Each skill's `evals/evals.json` holds trigger cases, decoys, an action case and an outcome case. Since 0.2.0, `tests/run_evals.py` runs them (standard library only; it needs the `claude` command and spends API credit):
+
+<!-- snippets: skip (spends API credit; needs Claude Code) -->
+```sh
+python tests/run_evals.py --kinds trigger --runs 3 --out evals-out
+python tests/run_evals.py --skills polywright-print --ids action-1 --runs 1 --out evals-out
+python tests/run_evals.py --kinds outcome --baseline --out evals-out
+```
+
+- Every run is a fresh headless session (`claude -p`) in a throwaway copy of the repository, with this checkout loaded through `--plugin-dir` and any installed polywright switched off, so the descriptions under test are the ones on disk. `--baseline` loads no polywright at all.
+- Grading uses evidence in the trace, never the final message's claims. A trigger passes when the trace has a Skill call naming the skill, and a decoy when it has none. An action case passes when a tool call's input matches its `evidence`. An outcome case matches a regex against the answer.
+- Trigger runs cannot run commands or write files: a decoy that loaded another skill once started a real 12-minute GPU job.
+- It writes the stream-json trace per run to `OUT/<skill>/<id>-r<n>.jsonl` and a summary to `OUT/results.json`.
+- On Windows, `claude` is a `.cmd` shim, so it is started through `shutil.which("claude")`: the bare name fails to launch and every case looks like a miss.
+
+The run of 2026-10-17 (trigger and decoy cases, three runs each) passed 80 of 87 for about $29. The four weak cases were fixed (a case that named a missing drawing, two descriptions) and passed 24 of 24 on a rerun. Action and outcome cases and baselines are still owed. Each skill's `TESTS.md` logs the runs.
 
 ## Releasing
 
 1. Bump `version` in `.claude-plugin/plugin.json` and `VERSION` in `pw.py` together, and add the section to `CHANGELOG.md`.
 2. Merge to `main` through a pull request with CI green.
 3. Push a tag `vX.Y.Z`. `.github/workflows/release.yml` checks the tag against `plugin.json`, runs the structure checks and the budget, zips `skills/` with the README, LICENSE and SECURITY.md, and publishes the GitHub release with that zip.
-4. Update this wiki: rerun `ai-docs/notes/2026-10-11-wiki-verify.py <version>` and compare its output with the saved one; the procedure is in the wiki note in `ai-docs/notes`.
+4. Update this wiki: rerun `ai-docs/notes/2026-10-17-wiki-verify.py <version>` and compare its output with the saved one; the procedure is in the wiki note in `ai-docs/notes`.

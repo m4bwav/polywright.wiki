@@ -4,11 +4,11 @@ polywright is seven agent skills that share one command-line tool. An agent load
 
 | Skill | Owns | Typical request |
 |---|---|---|
-| `polywright` | The brief, the route (find, capture, generate, code), the asset folder and its manifest, the inspect, render and check loop | "I need a 3D model of a medieval well for my Unity game, and a print of it" |
-| `polywright-references` | Which reference images, views and textures to gather or generate before modelling | "Make front, side and back views of a lantern so I can model it" |
+| `polywright` | The brief, the route (find, capture, generate, code), the asset folder and its manifest, the inspect, render and check loop; since 0.2.0 also army blockouts for AI video, composing a model into a picture, and real figures as video references | "I need a 3D model of a medieval well for my Unity game, and a print of it" |
+| `polywright-references` | Which reference images, views and textures to gather or generate before modelling (not flat graphic patterns such as wrapping paper, since 0.2.0) | "Make front, side and back views of a lantern so I can model it" |
 | `polywright-capture` | Real places from OpenStreetMap and public elevation, photogrammetry, Gaussian splats, scanners, modelling from measurements | "Put the real park at the end of my street into a game level" |
 | `polywright-generate` | Imagined models from a prompt, a drawing or photos: image-to-3D on ComfyUI or hosted, or code (bpy, build123d, CadQuery, OpenSCAD) | "Turn this concept art of a sci-fi crate into a 3D model" |
-| `polywright-blender` | Blender scripts run headless, the Blender 5.x API traps, ten tested recipes, Blender MCP servers | "My Blender script says module bpy.ops.import_scene has no attribute obj" |
+| `polywright-blender` | Blender scripts run headless, the Blender 5.x API traps (its description names the removed OBJ importer since 0.2.0), eleven tested recipes, Blender MCP servers | "My Blender script says module bpy.ops.import_scene has no attribute obj" |
 | `polywright-finish` | Making a mesh fit a game engine, the web or AR: triangles, LODs, UVs, bakes, normal maps, axes and units | "This model has 400k triangles, make it work in Roblox" |
 | `polywright-print` | Making a model printable: one watertight solid in millimetres, design rules, splitting, multi-colour 3MF, slicer CLIs | "Make this game model printable as a 100 mm figure" |
 
@@ -34,6 +34,24 @@ The hub (`polywright`) takes a request no sibling clearly owns and hands over. T
 | `MAINTENANCE.md`, `evergreen.json` | The upkeep rules and state: tier, interval, next due date |
 
 ## How often each skill fires
+
+### 2026-10-17, release 0.2.0
+
+Run with `tests/run_evals.py` ([Development](Development#testing-the-skills-themselves)): every trigger and decoy case three times, each in a fresh headless Claude Code session with the repository's checkout loaded and any installed copy switched off, graded on Skill calls in the trace.
+
+| Skill | Runs passed | After the fixes |
+|---|---|---|
+| polywright | 15 of 15 | |
+| polywright-references | 11 of 12 | a decoy (a seamless wrapping-paper pattern) loaded it once; the description now excludes flat patterns, 6 of 6 |
+| polywright-capture | 12 of 12 | |
+| polywright-generate | 9 of 12 | the trigger case named a drawing that did not exist; it now names `tests/fixtures/dragon.png`, 6 of 6 |
+| polywright-blender | 10 of 12 | two runs answered the removed-importer error from memory; the description now names it, 6 of 6 |
+| polywright-finish | 11 of 12 | one run loaded the hub, which routes to finish; 3 of 3 on a rerun |
+| polywright-print | 12 of 12 | |
+
+80 of 87 on the first pass, and 24 of 24 for the four weak cases after the fixes. Action and outcome cases and baselines without the skills were not run.
+
+### 2026-10-11, release 0.1.1
 
 Measured on 2026-10-11 with version 0.1.1: each case's prompt went to a fresh headless Claude Code session (`claude -p`) with the plugin installed, and the evidence was a call to the skill in the session's trace. Each case ran once.
 
