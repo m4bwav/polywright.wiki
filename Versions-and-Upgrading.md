@@ -1,12 +1,36 @@
-All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/releases)); there is no package registry. Each release's zip holds `skills/`, the README, LICENSE and SECURITY.md. To upgrade a Claude Code install, update the marketplace and the plugin; to upgrade plain skills, replace the folders. Nothing in an asset folder (`manifest.json`, outputs) changed format between these releases.
+All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/releases)); there is no package registry. Dates are the CHANGELOG's; a release published on another day says so. Each release's zip holds `skills/`, the README, LICENSE and SECURITY.md. To upgrade a Claude Code install, update the marketplace and the plugin; to upgrade plain skills, replace the folders. Nothing in an asset folder (`manifest.json`, outputs) changed format between these releases.
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 0.5.0 | 2026-10-24 (tagged 2026-10-26) | scene illustrations from a model: `framecam` searches perspective cameras against screen rules, `scene` renders clay, beauty, depth, normal, id and line passes through one preset with `scene.json`; `crowd` side B can differ from side A (`--jitter-b`, `--kit-b`, `--scale-b`, `--stagger-b`); `crowd`'s `next` hint names only the passes written; also in the zip although the CHANGELOG lists them as unreleased: exact-colour crowd masks and `texture --delight` |
+| 0.4.0 | 2026-10-23 (released 2026-10-24) | game sprites from a model: `spritecam` fits an orthographic sprite camera from a registry's ground diamonds, `sprite` renders a model through it; `crowd --passes mist` and `--scatter`; `inspect --topology`, topology rows in `check` for game, web and AR targets, `convert --fix-winding`; `crowd` and `duel` videos through Blender's own FFmpeg when ffmpeg is missing; Blender API traps and two recipe files (scenes, physics) in polywright-blender, topology rules in polywright-finish |
+| 0.3.0 | 2026-10-18 (never tagged: its changes first shipped in the 0.4.0 zip) | `duel`: a two-fighter previs for AI video controls (clay, Canny, depth, thick-blade depth and pose passes) from a JSON file, `--check` without Blender, an example in `skills/polywright/examples` |
 | 0.2.1 | 2026-10-17 | `printable` no longer runs its hollow-shell fill on solid models and terrain slabs (0.2.0's regression on open surfaces); `check --no-thickness` says the pass was skipped; new reference pages in four skills (web and three.js, Roblox, Unity, film and AI video, images for image-to-3D, supports and slicing) |
 | 0.2.0 | 2026-10-17 | new commands for AI video: `crowd` (army blockouts), `turnaround`, `mark` and `lineup` (real figures as video references), `match` (a model rendered from a picture's camera); `place` builds roof shapes, `min_height` and building parts; `check` measures wall thickness for print targets; `printable` fills hollow image-to-3D shells (`--seal-mm`, `--hollow`); `convert --level` and `--tilt-deg`; `manifest --review`; `bpy` takes its options after the script name; `tests/run_evals.py` |
 | 0.1.2 | 2026-10-11 | `printable` no longer crushes an open surface lying on the ground; its planar dissolve takes seconds and is kept only when it watertightly halves the faces; `gen --workflow` takes editor-format workflows and ComfyUI templates as they are, prints ComfyUI's `node_errors` when a graph is rejected, and has `--save-api`; `--version` prints the real version |
 | 0.1.1 | 2026-10-11 | skill descriptions say when to fire (trigger tests went from 17 to 23 of 28); `printable` merges coplanar faces after the remesh; `--no-planar` |
 | 0.1.0 | 2026-10-11 | first release: seven skills and `pw.py` |
+
+## From 0.4.0 to 0.5.0
+
+No command or option was removed, and asset folders need no change. New: `framecam` and `scene` ([Commands](Commands#framecam)), and side B options for `crowd` ([Commands](Commands#two-different-sides)). What can change for a run that worked in 0.4.0:
+
+- `crowd`'s `next` hint names only the passes the run wrote. It always said `depth.mp4 (and pose.mp4 ...)` and "Wan VACE or Fun Control"; it now names the passes written and "the video model's control (Wan VACE, Fun Control, H3)".
+- `crowd`'s mask frames hold only the two side colours and black: the mask pass renders with anti-aliasing and dither off ([Commands](Commands#mask-colours)). Depth, Mist and clay frames are unchanged (CHANGELOG).
+- Each crowd figure carries only its own side's kit (`--kit-b` defaults to `--kit`).
+- `texture --delight` is new; without it `texture` gives what it gave.
+
+The CHANGELOG lists the mask change and `--delight` under "Unreleased", but both are in the 0.5.0 zip (this wiki's program ran them from it).
+
+## From 0.2.1 to 0.4.0
+
+0.3.0 was never tagged, so 0.4.0 is the first zip with its changes. No command or option was removed, and asset folders need no change. New: `duel` ([Commands](Commands#duel)), `spritecam` and `sprite` ([Commands](Commands#spritecam)), `crowd --passes mist` and `--scatter`, `inspect --topology`, `convert --fix-winding`. What can change for a run that worked in 0.2.1:
+
+- `check` against a game, web or AR target (game-roblox, game-unity, game-unreal, web-threejs, ar-usdz, commerce-gltf) runs the topology pass when Blender is found and adds three or four rows (n-gons are judged for the game targets only) and their advice lines. A model that passed can now warn, on flipped faces above all ([How checks decide](How-Checks-Decide#topology)). The park on [Commands](Commands#check) gets four `pass` rows, and its `inspect` object holds `topology` instead of `"thickness": null`.
+- `check --no-thickness` no longer prints `"thickness": null` in its `inspect` object.
+- `crowd`'s size refusal reads "size 830x480: ..." and "frames 80: ..." where 0.2.1 wrote "--size 830x480" and "--frames 80".
+- `crowd` and `duel` videos: with no ffmpeg on `PATH` they are encoded through Blender's own FFmpeg instead of being skipped.
+- Tracebacks from Blender name other line numbers in `pw_bpy.py` (the file grew); see [Errors and edge cases](Errors-and-Edge-Cases#an-unknown-turnaround-view).
 
 ## From 0.2.0 to 0.2.1
 

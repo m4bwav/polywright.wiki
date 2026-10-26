@@ -78,6 +78,61 @@ On 2026-10-13, 240 figures, 81 frames and four passes at 832x480 rendered in 81 
 
 For a small cast of real figures or toys, the same idea uses `turnaround`, `mark` and `lineup` ([Commands](Commands#turnaround)); the skill's `references/figures-for-video.md` has the route.
 
+## A horde against a line
+
+Since 0.5.0, side B of `crowd` can be a loose swarm of different figures while side A keeps its ranks: `--jitter-b 1.5` (or more) breaks B's ranks so it runs right up to the line, `--kit-b ""` leaves it bare, `--scale-b 0.8` makes it shoulder-high, `--stagger-b` spreads its charge start. [Commands](Commands#two-different-sides) has a preview. In the one video test (10 spearmen against 10 creatures, 2026-10-25, the skill's `references/crowd-blockouts.md`) the swarm held as no formation at control strengths 0.6 and 0.8, but the height did not carry: say it in the prompt too. For wide shots render `--passes depth,mist` and keep the better take; on two figures add `--gap` and `--far` ([Commands](Commands#two-figures)).
+
+## A duel previs for AI video
+
+`pw.py duel` (0.3.0) stages two fighters from a JSON file: the set, the camera, marks, keyed poses, blades and thrown props.
+
+1. Copy `skills/polywright/examples/duel.json` and its `duel_room.py`, change the marks, keys and camera, and validate without Blender: `python pw.py duel duel.json --check` prints the schedule and the sheet frames ([Commands](Commands#duel)).
+2. `--preview` renders frame 1, the `check_s` frames and the last frame; read `sheet.png` for each fighter's facing and the blades, and `in_frame` and `warnings` for a fighter cut by the frame.
+3. Drop `--preview` for the full passes and give the video model one control. The command's own hint: `depth_thick` holds a back to the camera (try 0.8 strength ending at 0.6), `canny` holds the start and end states, `pose` leaves out the nose and eyes of a head turned away.
+
+The passes hold where the fighters stand and which way they face, but not a kneeling or lying pose; pin those with a guide still (lesson L-008).
+
+## A game sprite from a model
+
+When an image model keeps drawing a mechanism wrong in a game sprite (a wheel that is not round, a blade on the roof), the hub skill builds the model, renders it through the game's own camera, and lets the image model only paint. It was made for a waterwheel sawmill sprite (CHANGELOG, 0.4.0).
+
+1. Fit the camera from the game's data: `python pw.py spritecam registry.json --like <sprite> --out camera.json`, with `--tile-m` the model's metres per tile ([Commands](Commands#spritecam)).
+2. Build the model with a name prefix per part in the scene property `sprite_parts`, moving parts under a pivot empty, and the motion in the scene property `loop`.
+3. `python pw.py sprite model.blend --camera camera.json --out renders/L1 --scale 10.6667` renders at 1024 px for a 96 px sprite; add `--frames N --frame-passes id,pos` for an animated part, `--hide wheel_` for a plate without it ([Commands](Commands#sprite)).
+4. Check the size against same-class neighbours before painting. The hub skill uses artwright's `aw.py sprite`, which fails a coverage under 0.9 of their median; the diamond fit sets the ground scale, not how big the building reads.
+5. Paint the beauty with a Canny of the clay as control, cut it with the render's alpha so the framing and `groundBase` stay exact, then check the painting against the id colours and ring rims in `sprite.json`.
+
+<!-- snippets: skip (placeholders: a real registry, sprite and model) -->
+```sh
+python pw.py spritecam registry.json --like sawmill --out camera.json
+python pw.py sprite model.blend --camera camera.json --out renders/L1 --scale 10.6667
+```
+
+## A scene illustration from a model
+
+A loading screen, key art or cover around a model that already exists, made the same way: the scene is built in Blender and the image model paints it (0.5.0, made for a loading-screen illustration around a mill model).
+
+1. Build the scene with a name prefix per part in `scene_parts`, wheels and discs in `rings`, key points or paths in `scene_points`. Banks, dykes and walls along a path are one `sweep` each, imported from `scripts/pw_scene.py` in a `pw.py bpy` script ([Commands](Commands#scene) has a test scene).
+2. `python pw.py framecam problem.json --out cameras.json`: the hero's screen box, points to keep in frame and out of the UI's text bands, and a size to maximise. The hub skill takes the bands from the real UI file (its padding and anchors), not a rule of thumb ([Commands](Commands#framecam)).
+3. `python pw.py scene scene.blend --cameras cameras.json --camera framecam_1 --out renders/v1 --size 1280x720`; read clay and depth first, and leave the depth range to the scene's own measurement unless a preset needs it fixed.
+4. Paint with depth or line as control, then gate the painting against `scene.json`: ring rims, points, id colours.
+
+<!-- snippets: skip (placeholders: a real scene and problem file) -->
+```sh
+python pw.py framecam problem.json --out cameras.json
+python pw.py scene scene.blend --cameras cameras.json --camera framecam_1 --out renders/v1 --size 1280x720
+```
+
+## Flipped faces in a generated mesh
+
+Before a generated mesh goes to a game, the web or AR, `python pw.py inspect model.glb --topology` counts flipped faces (`winding_mismatch`), stacked faces, n-gons and UV texel spread, and `check` warns on them for those targets ([How checks decide](How-Checks-Decide#topology)). `python pw.py convert model.glb fixed.glb --fix-winding` flips faces back without merging vertices or touching UVs ([Commands](Commands#flipped-faces-and-topology)). The targets file records that flipped faces were in 9 of 13 AI-generated meshes among 22 real ones, and recalculating normals cleared every one.
+
+<!-- snippets: skip (placeholder file names; the program runs the same commands on a test box on Commands) -->
+```sh
+python pw.py inspect model.glb --topology
+python pw.py convert model.glb fixed.glb --fix-winding
+```
+
 ## Your own Blender script
 
 `hello_bpy.py`:
@@ -109,7 +164,7 @@ python pw.py bpy hello_bpy.py -- 2.5
 
 Exit code 0.
 
-Print `[pw]` lines for the numbers you want back. The polywright-blender skill has eleven more scripts, each run by the test suite: reference images at scale, modifiers, booleans with a fallback, remeshing, UVs, baking, a 5.x material, turntables, depth and normal passes, exports per engine. The eleventh (since 0.2.0) builds a designed prop from a written description.
+Print `[pw]` lines for the numbers you want back. The polywright-blender skill has eleven more scripts, each run by the test suite: reference images at scale, modifiers, booleans with a fallback, remeshing, UVs, baking, a 5.x material, turntables, depth and normal passes, exports per engine. The eleventh (since 0.2.0) builds a designed prop from a written description. Since 0.4.0 two more files hold nine more, also run by the test suite: `bpy-recipes-scenes.md` (a Geometry Nodes scatter, inverse depth and masks from one render, a clay override, Line Art, an MP4 encode) and `bpy-recipes-physics.md` (rigid-body and cloth bakes, a Rigify export, a volume remesh).
 
 ## Quick texture maps
 

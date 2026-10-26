@@ -36,7 +36,7 @@ The public Overpass servers are shared and busy. They allow a few queries at a t
 
 ## Does it work on macOS and Linux?
 
-`pw.py` and the tests run on all three in CI. On Linux the Blender tests run through the `bpy` wheel. Finding a Blender installed in `/Applications` (macOS) or as a snap or tarball (Linux) is written but not tested; set `POLYWRIGHT_BLENDER` if `doctor` does not find yours.
+`pw.py` and the tests run on all three in CI. On Linux the Blender tests run through the `bpy` wheel, and a second job installs the real Blender app where users put it (the Homebrew cask in `/Applications` on macOS, the blender.org tarball in the home folder on Linux) and checks that `pw.py` finds it by its install-folder search and passes its tests with it. Snaps and distro packages are not tested; set `POLYWRIGHT_BLENDER` if `doctor` does not find yours.
 
 ## Which agents can use it?
 

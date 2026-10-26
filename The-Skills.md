@@ -4,12 +4,12 @@ polywright is seven agent skills that share one command-line tool. An agent load
 
 | Skill | Owns | Typical request |
 |---|---|---|
-| `polywright` | The brief, the route (find, capture, generate, code), the asset folder and its manifest, the inspect, render and check loop; since 0.2.0 also army blockouts for AI video, composing a model into a picture, and real figures as video references | "I need a 3D model of a medieval well for my Unity game, and a print of it" |
+| `polywright` | The brief, the route (find, capture, generate, code), the asset folder and its manifest, the inspect, render and check loop; since 0.2.0 also army blockouts for AI video, composing a model into a picture, and real figures as video references; since 0.3.0 two-fighter duels, since 0.4.0 game sprites from a model, since 0.5.0 scene illustrations from a model | "I need a 3D model of a medieval well for my Unity game, and a print of it" |
 | `polywright-references` | Which reference images, views and textures to gather or generate before modelling (not flat graphic patterns such as wrapping paper, since 0.2.0) | "Make front, side and back views of a lantern so I can model it" |
 | `polywright-capture` | Real places from OpenStreetMap and public elevation, photogrammetry, Gaussian splats, scanners, modelling from measurements | "Put the real park at the end of my street into a game level" |
 | `polywright-generate` | Imagined models from a prompt, a drawing or photos: image-to-3D on ComfyUI or hosted, or code (bpy, build123d, CadQuery, OpenSCAD) | "Turn this concept art of a sci-fi crate into a 3D model" |
-| `polywright-blender` | Blender scripts run headless, the Blender 5.x API traps (its description names the removed OBJ importer since 0.2.0), eleven tested recipes, Blender MCP servers | "My Blender script says module bpy.ops.import_scene has no attribute obj" |
-| `polywright-finish` | Making a mesh fit a game engine, the web or AR: triangles, LODs, UVs, bakes, normal maps, axes and units | "This model has 400k triangles, make it work in Roblox" |
+| `polywright-blender` | Blender scripts run headless, the Blender 5.x API traps (its description names the removed OBJ importer since 0.2.0), twenty tested recipes in three files since 0.4.0 (scenes and physics added), Blender 2.7x-era API traps, Blender MCP servers | "My Blender script says module bpy.ops.import_scene has no attribute obj" |
+| `polywright-finish` | Making a mesh fit a game engine, the web or AR: triangles, LODs, UVs, bakes, normal maps, axes and units; since 0.4.0 topology (`references/topology.md`), Rigify and Smooth by Angle export rules | "This model has 400k triangles, make it work in Roblox" |
 | `polywright-print` | Making a model printable: one watertight solid in millimetres, design rules, splitting, multi-colour 3MF, slicer CLIs | "Make this game model printable as a 100 mm figure" |
 
 The hub (`polywright`) takes a request no sibling clearly owns and hands over. The siblings use the hub's `scripts/pw.py`, so install all seven together.
@@ -48,6 +48,17 @@ Each is the 3D artist's side of a subject another plugin covers from its own sid
 
 ## How often each skill fires
 
+### 2026-10-22, two new action cases (released in 0.4.0)
+
+Run with `tests/run_evals.py`, three runs each with the checkout loaded and one baseline each without polywright (the skills' `TESTS.md`, T-20261022-1). The trigger and decoy cases were not rerun for 0.3.0 to 0.5.0.
+
+| Case | Runs passed | Baseline |
+|---|---|---|
+| polywright `action-scatter` (an army with reserves behind the lines) | 3 of 3: every run called `pw.py crowd ... --scatter` and read the sheet | 1 of 1: the baseline found `--scatter` in the copy of the repository, so the case does not tell the two apart |
+| polywright-finish `action-topology` (a flipped-face fixture) | 2 of 3: two runs ran `inspect --topology` and `convert --fix-winding`; one loaded no skill and fixed the 12-triangle fixture by hand, correctly | 0 of 1 |
+
+The 2026-10-17 action and outcome cases (T-20261017-2) passed 42 of 42 with the skills; their baselines passed 20 of 21, so the outcome cases do not discriminate either.
+
 ### 2026-10-17, release 0.2.0
 
 Run with `tests/run_evals.py` ([Development](Development#testing-the-skills-themselves)): every trigger and decoy case three times, each in a fresh headless Claude Code session with the repository's checkout loaded and any installed copy switched off, graded on Skill calls in the trace.
@@ -62,7 +73,7 @@ Run with `tests/run_evals.py` ([Development](Development#testing-the-skills-them
 | polywright-finish | 11 of 12 | one run loaded the hub, which routes to finish; 3 of 3 on a rerun |
 | polywright-print | 12 of 12 | |
 
-80 of 87 on the first pass, and 24 of 24 for the four weak cases after the fixes. Action and outcome cases and baselines without the skills were not run.
+80 of 87 on the first pass, and 24 of 24 for the four weak cases after the fixes. The action and outcome cases ran later that day (above).
 
 ### 2026-10-11, release 0.1.1
 

@@ -164,7 +164,7 @@ python pw.py crowd --out crowd2 --size 830x480 --frames 80
 ```text
 {
  "ok": false,
- "error": "--size 830x480: Wan wants both sides divisible by 16 (832x480, 1280x720); --frames 80: Wan wants 4n+1 frames (49, 65, 81), MiniMax H3 17k+5 at 24 fps (56, 73, 209)",
+ "error": "size 830x480: Wan wants both sides divisible by 16 (832x480, 1280x720); frames 80: Wan wants 4n+1 frames (49, 65, 81), MiniMax H3 17k+5 at 24 fps (56, 73, 209)",
  "hint": "--any-size skips this check"
 }
 ```
@@ -183,7 +183,7 @@ python pw.py turnaround figure.stl --out turn2 --views top
 {
  "ok": false,
  "error": "ValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)",
- "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1927, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 1504, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
+ "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 2841, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 2131, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
  "action": "turnaround",
  "blender": "5.2.1 LTS",
  "seconds": "<s>"
@@ -192,15 +192,57 @@ python pw.py turnaround figure.stl --out turn2 --views top
 
 Exit code 1.
 
+## A camera search no camera can meet
+
+`framecam` fails with exit 1 and names each rule no camera in the search met, with how many cameras met it on its own:
+
+```sh
+python pw.py framecam aimed.json
+```
+
+```text
+{
+ "ok": false,
+ "action": "framecam",
+ "error": "no camera in the search meets every rule; never met: box:hero (0 of 4455 cameras pass it alone); widen the search or relax the rule"
+}
+```
+
+Exit code 1. The problem is the one on [Commands](Commands#framecam) with the aim fixed on the hero, which keeps the hero at the centre of every frame. Widen the search where the rule binds, or relax the rule. When the search succeeds but the best camera sits on its edge, the output says so in `best_at_search_edge` and `hint`.
+
+## An unknown scene camera
+
+`scene` checks the preset, the passes and `--size` before it starts Blender:
+
+```sh
+python pw.py scene scene.blend --cameras scene_cameras.json --camera close --out scene2
+```
+
+```text
+{
+ "ok": false,
+ "action": "scene",
+ "error": "no camera 'close' in scene_cameras.json",
+ "known": [
+  "low"
+ ]
+}
+```
+
+Exit code 2. An unknown pass (`mist` is a `crowd` pass, not a `scene` one) and a `--size` that is not `WxH` exit 2 the same way (the repository's tests).
+
 ## A check that fails
 
 A failed check exits 1 with `status: fail`; see [How checks decide](How-Checks-Decide#reading-a-result).
 
-## Known limits in 0.2.1
+## Known limits in 0.5.0
 
-- `check` measures wall thickness only when Blender is found; otherwise `min_feature` is `unchecked` with "needs Blender". With `--no-thickness` it is `unchecked` with "skipped (--no-thickness)" (0.2.0 said "needs Blender" there too).
+- `check` measures wall thickness and topology only when Blender is found; otherwise `min_feature` is `unchecked` with "needs Blender". With `--no-thickness` it is `unchecked` with "skipped (--no-thickness)" (0.2.0 said "needs Blender" there too).
+- `inspect` reports a mesh with flipped faces as `watertight` with a sensible volume ([Commands](Commands#flipped-faces-and-topology)); only `--topology` (`winding_mismatch`) and the game, web and AR checks show them. The texel-spread limit of 2.5 is uncalibrated.
 - `printable` makes one solid by voxel remeshing, which softens sharp detail finer than the voxel (size/500 by default); `--voxel-mm` sets it. Its hollow-shell fill also fills grooves narrower than `--seal-mm`.
 - `place` paints ground by land use without textures. Roof shapes other than gabled, hipped, pyramidal and skillion are mapped to the nearest of those, and a footprint far from a rectangle keeps a flat roof (11 of 82 roofs in the old-town test of 2026-10-17). That old town's print tile came out of the union's voxel fallback with 62 non-manifold edges, with or without roofs (development log).
-- `crowd` was tested driving MiniMax H3; Wan VACE and Wan Fun Control, its default sizes' target, are untested.
-- Blender discovery on macOS and Linux installs is written but not tested.
+- `crowd` and `duel` were tested driving MiniMax H3; Wan VACE and Wan Fun Control, the default sizes' target, are untested. Mist against inverse depth was compared on two shots only. `--scale-b` sets the blockout's height, but in the one video test the height did not carry into the render.
+- `sprite` and `scene` were run here on the small test scenes of [Commands](Commands#sprite); the jobs they were made for (a waterwheel sawmill sprite for a game, a loading-screen illustration built around a mill model, per the CHANGELOG) are not reproduced on this wiki.
+- `texture --delight` and the exact-colour crowd masks ship in the 0.5.0 zip, but the CHANGELOG lists them under "Unreleased".
+- Blender discovery is tested in CI on macOS (the Homebrew cask in `/Applications`) and Linux (the blender.org tarball unpacked in the home folder); snaps and distro packages are not.
 - `gen` was tested with Hunyuan3D-2 and both branches of ComfyUI's TRELLIS.2 and Pixal3D template, at the template's defaults only; hosted services were not tried.
