@@ -12,7 +12,7 @@ Not run by the wiki's verification program; the plugin was installed from a loca
 
 ## As plain skills
 
-Download `polywright-0.5.0.zip` from the [release](https://github.com/m4bwav/polywright/releases/tag/v0.5.0), or clone the repository, and link every folder under `skills/` into your agent's skills folder: `~/.claude/skills` (Claude Code), `~/.agents/skills` (Copilot CLI and others), `~/.copilot/skills` (VS Code Copilot). Keep all seven together: the siblings run the hub's `skills/polywright/scripts/pw.py`. The README has the junction and symlink loops for Windows and for macOS and Linux. Only Claude Code was tested.
+Download `polywright-0.5.1.zip` from the [release](https://github.com/m4bwav/polywright/releases/tag/v0.5.1), or clone the repository, and link every folder under `skills/` into your agent's skills folder: `~/.claude/skills` (Claude Code), `~/.agents/skills` (Copilot CLI and others), `~/.copilot/skills` (VS Code Copilot). Keep all seven together: the siblings run the hub's `skills/polywright/scripts/pw.py`. The README has the junction and symlink loops for Windows and for macOS and Linux. Only Claude Code was tested.
 
 ## What pw.py needs
 
@@ -26,7 +26,7 @@ Download `polywright-0.5.0.zip` from the [release](https://github.com/m4bwav/pol
 | ffmpeg on `PATH` | the videos of `crowd`, `duel` and `lineup --frames` | since 0.4.0, `crowd` and `duel` encode through Blender's own FFmpeg; `lineup` writes the PNG frames and reports the videos as skipped |
 | a ComfyUI host with 3D models | `gen` | `gen` reports which hosts it tried |
 
-`pw.py` finds Blender through `POLYWRIGHT_BLENDER`, then `PATH`, then the usual install folders (Program Files on any drive and Steam on Windows, `/Applications` on macOS, snap, `/usr/bin` and `/opt` on Linux), newest first; only the Windows folders were tested. `POLYWRIGHT_BPY_PYTHON` points at a Python that can `import bpy` instead (the PyPI `bpy` wheel needs exactly Python 3.13 for Blender 5.2). `POLYWRIGHT_COMFYUI` lists ComfyUI hosts, comma-separated; the default is `http://127.0.0.1:8188`.
+`pw.py` finds Blender through `POLYWRIGHT_BLENDER`, then `PATH`, then the usual install folders (Program Files on any drive and Steam on Windows, `/Applications` on macOS, snap, `/usr/bin` and `/opt` on Linux), newest first. Windows discovery was tested locally; CI tests the macOS Homebrew app and the Linux official tarball in the home folder. Snap and distro packages remain unverified. `POLYWRIGHT_BPY_PYTHON` points at a Python that can `import bpy` instead (the PyPI `bpy` wheel needs exactly Python 3.13 for Blender 5.2). `POLYWRIGHT_COMFYUI` lists ComfyUI hosts, comma-separated; the default is `http://127.0.0.1:8188`.
 
 ## First commands
 
@@ -39,7 +39,7 @@ python pw.py --version
 prints:
 
 ```text
-0.5.0
+0.5.1
 ```
 
 Exit code 0.

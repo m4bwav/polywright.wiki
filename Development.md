@@ -31,6 +31,10 @@ python scripts/budget.py
 - `test_recipes.py`: runs every `# recipe:` block in `skills/polywright-blender/references/bpy-recipes*.md` (three files, 20 recipes in 0.5.0) in Blender and requires its `[pw] ok` line.
 - `budget.py`: what every session loads (the seven descriptions) and the installed size, against green, yellow and red limits. Red fails CI.
 
+Local 0.5.1 validation on 2026-10-26: structure checks passed for all seven skills, 69 tests passed in 254.870 s, and 20 recipes passed in 40.115 s. Blender-backed tests ran rather than skipping. The budget is YELLOW: 768 KB installed of 800 KB, 1,053 description tokens, and 3,272 tokens in the hub SKILL.md. Existing unclosed-file ResourceWarnings were non-failing.
+
+After release, the wiki verification program downloaded `polywright-0.5.1.zip` from GitHub and reran the examples on 2026-10-26. It exited 0 with empty stderr. The [saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-26-wiki-verify-0.5.1.out.txt) preserves the expected refusal and failed-check examples too; their command exit codes remain part of the reference.
+
 Point the tests at a Blender with `POLYWRIGHT_BLENDER=<path to blender>`, or at a Python 3.13 with the `bpy` wheel with `POLYWRIGHT_BPY_PYTHON=<python>`.
 
 ## CI

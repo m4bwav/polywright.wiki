@@ -1,8 +1,10 @@
-Every `pw.py` command with output from a real run of 0.5.0 on Windows 11 with Blender 5.2.1 (the [verification program](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-26-wiki-verify.py) and its [saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-26-wiki-verify.out.txt)). Each command prints one JSON object. Timings are replaced with `"<s>"`. The examples build on each other: `place` makes `park/`, which the later commands read. The test meshes in the later sections (a block, a leaning box, a box figure, a spear, a box with a flipped face) are small files the program writes first, and the sprite and scene examples build their `.blend` files with `pw.py bpy`.
+Every `pw.py` command with output rechecked on 2026-10-26 against the published [0.5.1 release zip](https://github.com/m4bwav/polywright/releases/tag/v0.5.1), on Windows 11 with Blender 5.2.1 (the [verification program](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-26-wiki-verify.py) and its [saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-26-wiki-verify-0.5.1.out.txt)). Each command prints one JSON object. Timings are replaced with `"<s>"`. The examples build on each other: `place` makes `park/`, which the later commands read. The test meshes in the later sections (a block, a leaning box, a box figure, a spear, a box with a flipped face) are small files the program writes first, and the sprite and scene examples build their `.blend` files with `pw.py bpy`.
 
 Exit codes: 0 when the command did what it was asked, 1 when it failed or a check failed, 2 for a usage error (a bad argument, an unknown target). `ok: false` always comes with an `error` or a list of `problems`.
 
-Commands new in 0.5.0: [framecam](#framecam) and [scene](#scene) (scene illustrations from a model). Changed in 0.5.0: [crowd](#two-different-sides) lets side B differ from side A, and its `next` hint names only the passes written. In the 0.5.0 zip although the CHANGELOG lists them as unreleased: [texture --delight](#taking-out-baked-light) and [exact mask colours](#mask-colours).
+In 0.5.1, crowd size-refusal messages again name `--size` and `--frames`. Other result fields and geometry are unchanged. The 0.5.1 repository suite passed all 69 tests, including the result-contract regressions.
+
+Commands new in 0.5.0: [framecam](#framecam) and [scene](#scene) (scene illustrations from a model). Changed in 0.5.0: [crowd](#two-different-sides) lets side B differ from side A, and its `next` hint names only the passes written. [Texture --delight](#taking-out-baked-light) and [exact mask colours](#mask-colours) also shipped in 0.5.0; 0.5.1 corrects their CHANGELOG placement.
 
 New in 0.4.0: [spritecam](#spritecam) and [sprite](#sprite) (game sprites from a model), [inspect --topology](#flipped-faces-and-topology) with its `check` rows and `convert --fix-winding`, crowd's [Mist pass](#mist-beside-depth) and [reserves](#reserves-behind-the-lines). New in 0.3.0: [duel](#duel). 0.3.0 was never tagged; its changes first shipped in the 0.4.0 zip.
 
@@ -1734,7 +1736,7 @@ Exit code 0.
 
 ### Taking out baked light
 
-`--delight` divides out broad light baked into a photo before the other maps: a blur of 1/8 the image in linear light, rescaled to the median. It writes `<name>_albedo.png`, which the height, normal and roughness maps then use. It is in the 0.5.0 zip, although the CHANGELOG lists it under "Unreleased". The test image is a checker lit from dark at the left to bright at the right:
+`--delight` divides out broad light baked into a photo before the other maps: a blur of 1/8 the image in linear light, rescaled to the median. It writes `<name>_albedo.png`, which the height, normal and roughness maps then use. It shipped in 0.5.0; the 0.5.1 CHANGELOG correction records that history. The test image is a checker lit from dark at the left to bright at the right:
 
 ```sh
 python pw.py texture lit.png --out lit --delight
@@ -1822,7 +1824,7 @@ python pw.py crowd --out crowd2 --size 830x480 --frames 80
 ```text
 {
  "ok": false,
- "error": "size 830x480: Wan wants both sides divisible by 16 (832x480, 1280x720); frames 80: Wan wants 4n+1 frames (49, 65, 81), MiniMax H3 17k+5 at 24 fps (56, 73, 209)",
+ "error": "--size 830x480: Wan wants both sides divisible by 16 (832x480, 1280x720); --frames 80: Wan wants 4n+1 frames (49, 65, 81), MiniMax H3 17k+5 at 24 fps (56, 73, 209)",
  "hint": "--any-size skips this check"
 }
 ```
@@ -2053,7 +2055,7 @@ The mask frames hold exactly three colours: side A red, side B blue, black elsew
 crowd/mask/0001.png: 3 colours: [0, 0, 0] x49320, [255, 0, 0] x6072, [0, 0, 255] x6048
 ```
 
-That is in the 0.5.0 zip, although the CHANGELOG lists it under "Unreleased": the mask pass renders with Workbench anti-aliasing and dither off. Before, a 9-frame test had 110,089 off-colour pixels on the edges (CHANGELOG).
+The mask pass has rendered with Workbench anti-aliasing and dither off since 0.5.0. Before, a 9-frame test had 110,089 off-colour pixels on the edges (CHANGELOG).
 
 ## duel
 
@@ -2108,7 +2110,7 @@ python pw.py duel duel.json --check
 }
 ```
 
-Exit code 0. `seconds` here is the clip's length (73 frames at 24 fps), not a timing. A file that does not exist exits 2.
+Exit code 0. `seconds` here is the clip's length (73 frames at 24 fps), not a timing. A successful `duel` result has no `action` or `blender` fields, including with `--check`. These fields remain unchanged in 0.5.1. A file that does not exist exits 2.
 
 `--preview` renders frame 1, the `check_s` frames and the last frame:
 

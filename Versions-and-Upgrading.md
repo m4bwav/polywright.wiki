@@ -2,7 +2,8 @@ All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/rele
 
 | Version | Date | What changed for users |
 |---|---|---|
-| 0.5.0 | 2026-10-24 (tagged 2026-10-26) | scene illustrations from a model: `framecam` searches perspective cameras against screen rules, `scene` renders clay, beauty, depth, normal, id and line passes through one preset with `scene.json`; `crowd` side B can differ from side A (`--jitter-b`, `--kit-b`, `--scale-b`, `--stagger-b`); `crowd`'s `next` hint names only the passes written; also in the zip although the CHANGELOG lists them as unreleased: exact-colour crowd masks and `texture --delight` |
+| 0.5.1 | 2026-10-26 | crowd refusal messages restore `--size` and `--frames`; README counts, eval history, CI and video dependencies corrected; CHANGELOG records PR #34 under 0.5.0 and 0.3.0 as untagged; duel and inspect result semantics documented without API changes |
+| 0.5.0 | 2026-10-24 (tagged 2026-10-26) | scene illustrations from a model: `framecam` searches perspective cameras against screen rules, `scene` renders clay, beauty, depth, normal, id and line passes through one preset with `scene.json`; `crowd` side B can differ from side A (`--jitter-b`, `--kit-b`, `--scale-b`, `--stagger-b`); `crowd`'s `next` hint names only the passes written; exact-colour crowd masks and `texture --delight` |
 | 0.4.0 | 2026-10-23 (released 2026-10-24) | game sprites from a model: `spritecam` fits an orthographic sprite camera from a registry's ground diamonds, `sprite` renders a model through it; `crowd --passes mist` and `--scatter`; `inspect --topology`, topology rows in `check` for game, web and AR targets, `convert --fix-winding`; `crowd` and `duel` videos through Blender's own FFmpeg when ffmpeg is missing; Blender API traps and two recipe files (scenes, physics) in polywright-blender, topology rules in polywright-finish |
 | 0.3.0 | 2026-10-18 (never tagged: its changes first shipped in the 0.4.0 zip) | `duel`: a two-fighter previs for AI video controls (clay, Canny, depth, thick-blade depth and pose passes) from a JSON file, `--check` without Blender, an example in `skills/polywright/examples` |
 | 0.2.1 | 2026-10-17 | `printable` no longer runs its hollow-shell fill on solid models and terrain slabs (0.2.0's regression on open surfaces); `check --no-thickness` says the pass was skipped; new reference pages in four skills (web and three.js, Roblox, Unity, film and AI video, images for image-to-3D, supports and slicing) |
@@ -10,6 +11,14 @@ All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/rele
 | 0.1.2 | 2026-10-11 | `printable` no longer crushes an open surface lying on the ground; its planar dissolve takes seconds and is kept only when it watertightly halves the faces; `gen --workflow` takes editor-format workflows and ComfyUI templates as they are, prints ComfyUI's `node_errors` when a graph is rejected, and has `--save-api`; `--version` prints the real version |
 | 0.1.1 | 2026-10-11 | skill descriptions say when to fire (trigger tests went from 17 to 23 of 28); `printable` merges coplanar faces after the remesh; `--no-planar` |
 | 0.1.0 | 2026-10-11 | first release: seven skills and `pw.py` |
+
+## From 0.5.0 to 0.5.1
+
+No commands, options, geometry or JSON result fields changed. Crowd's refusal message restores the flag names `--size` and `--frames`; duel validation still names JSON keys without dashes. The existing refusal test now runs even without Blender.
+
+`duel` still reports clip duration in `seconds` and has no `action` or `blender` fields on success. Blender-backed `inspect` still reports edge closure as `watertight`, not proof of correct winding. Use `--topology` for flipped faces. Regression assertions preserve both contracts.
+
+The README now records 69 unit/Blender tests, 20 recipes, the completed action/outcome runs and weak outcome baselines, Blender-app CI and FFmpeg fallback. The installed skills folder is 768 KB (YELLOW; red at 800 KB). The corrected CHANGELOG places PR #34's changes in 0.5.0 and labels 0.3.0 as never separately released.
 
 ## From 0.4.0 to 0.5.0
 
@@ -20,7 +29,7 @@ No command or option was removed, and asset folders need no change. New: `framec
 - Each crowd figure carries only its own side's kit (`--kit-b` defaults to `--kit`).
 - `texture --delight` is new; without it `texture` gives what it gave.
 
-The CHANGELOG lists the mask change and `--delight` under "Unreleased", but both are in the 0.5.0 zip (this wiki's program ran them from it).
+The mask change and `--delight` were in the 0.5.0 zip (this wiki's program ran them from it). The 0.5.1 CHANGELOG correction records that release history.
 
 ## From 0.2.1 to 0.4.0
 
@@ -28,7 +37,7 @@ The CHANGELOG lists the mask change and `--delight` under "Unreleased", but both
 
 - `check` against a game, web or AR target (game-roblox, game-unity, game-unreal, web-threejs, ar-usdz, commerce-gltf) runs the topology pass when Blender is found and adds three or four rows (n-gons are judged for the game targets only) and their advice lines. A model that passed can now warn, on flipped faces above all ([How checks decide](How-Checks-Decide#topology)). The park on [Commands](Commands#check) gets four `pass` rows, and its `inspect` object holds `topology` instead of `"thickness": null`.
 - `check --no-thickness` no longer prints `"thickness": null` in its `inspect` object.
-- `crowd`'s size refusal reads "size 830x480: ..." and "frames 80: ..." where 0.2.1 wrote "--size 830x480" and "--frames 80".
+- In 0.4.0 and 0.5.0, `crowd`'s size refusal reads "size 830x480: ..." and "frames 80: ..." where 0.2.1 wrote "--size 830x480" and "--frames 80". Version 0.5.1 restores the dashes.
 - `crowd` and `duel` videos: with no ffmpeg on `PATH` they are encoded through Blender's own FFmpeg instead of being skipped.
 - Tracebacks from Blender name other line numbers in `pw_bpy.py` (the file grew); see [Errors and edge cases](Errors-and-Edge-Cases#an-unknown-turnaround-view).
 
