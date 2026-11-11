@@ -9,6 +9,7 @@ Using it
 - [The asset contract](The-Asset-Contract)
 - [Errors and edge cases](Errors-and-Edge-Cases)
 - [Recipes](Recipes)
+- [Works with](Works-with)
 - [FAQ](FAQ)
 
 The releases
