@@ -49,3 +49,7 @@ polywright works on its own. These plugins either call it or are called by it. F
 **Example.** Overnight, three props are blocked out and their sheets wait for review in the morning.
 
 **Use both when** a game needs many models over many sessions.
+
+## fractalwright
+
+[fractalwright](https://github.com/m4bwav/fractalwright): polywright meshes fractalwright's 3D fractals and fractal terrain for games and 3D print.
