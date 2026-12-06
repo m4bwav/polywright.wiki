@@ -1,8 +1,16 @@
 [Home](Home)
 
-Using it
+Setup
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Install Blender](Install-Blender)
+- [Install ComfyUI](Install-ComfyUI)
+- [Install ffmpeg](Install-Ffmpeg)
+- [Troubleshooting](Troubleshooting)
+
+Using it
+
 - [The skills](The-Skills)
 - [Commands](Commands)
 - [How checks decide](How-Checks-Decide)

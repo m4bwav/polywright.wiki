@@ -1,5 +1,16 @@
 polywright installs as a Claude Code plugin, or as plain skill folders for any agent that reads Agent Skills. The skills install nothing and spend nothing on their own: Blender, ComfyUI and its models, hosted generators and slicers are yours to install.
 
+## Setup checklist
+
+New to this? Do these in order, skipping any you already have. `python pw.py doctor` shows what is found at any point.
+
+1. Python 3.9 or later. Skip if `python --version` prints 3.9 or later; otherwise see [Install Python](Install-Python).
+2. Blender 4.5 or later, for most commands. See [Install Blender](Install-Blender).
+3. Optional: trimesh, numpy and Pillow ([Optional packages](Install-Python#optional-packages)), ffmpeg ([Install ffmpeg](Install-Ffmpeg)), and ComfyUI with a 3D model for `gen` ([Install ComfyUI](Install-ComfyUI)).
+4. The plugin, as below.
+
+Stuck? See [Troubleshooting](Troubleshooting).
+
 ## As a Claude Code plugin
 
 <!-- outputs: skip (Claude Code slash commands, typed in the chat) -->
