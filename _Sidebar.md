@@ -13,6 +13,7 @@ Using it
 
 - [The skills](The-Skills)
 - [Commands](Commands)
+- [Command list](Command-List)
 - [How checks decide](How-Checks-Decide)
 - [The asset contract](The-Asset-Contract)
 - [Errors and edge cases](Errors-and-Edge-Cases)
