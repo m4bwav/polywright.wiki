@@ -4,7 +4,7 @@ Exit codes: 0 when the command did what it was asked, 1 when it failed or a chec
 
 Not every command has a section here. The [command list](Command-List) has all 38 with their options, among them `contacts`, `compare`, `critique`, `specs`, `normalize`, `camplan`, `exposure`, `uvpad`, `light`, `snap`, `skin-fix` and `overlaps`.
 
-New in 1.3.0: [partdiff](#partdiff). Since 1.3.0 `overlaps`, `lods`, `crowd`, `duel` and `lineup` exit with code 1 when a check failed or a file they were asked for was not written.
+New in 1.3.0: [partdiff](#partdiff). Since 1.3.0 `overlaps`, `lods`, `crowd`, `duel` and `lineup` exit with code 1 when a check failed or a file they were asked for was not written. Since 1.3.1 `printable --size-axis height` gives the height you ask for after the base is cut flat. Since 1.3.2 `critique` refuses to count a round for other reference pictures in a folder that already has rounds; give each asset its own `--out`.
 
 New in 0.4.0: [spritecam](#spritecam) and [sprite](#sprite) (game sprites from a model), [inspect --topology](#flipped-faces-and-topology) with its `check` rows and `convert --fix-winding`, crowd's [Mist pass](#mist-beside-depth) and [reserves](#reserves-behind-the-lines). New in 0.3.0: [duel](#duel). 0.3.0 was never tagged; its changes first shipped in the 0.4.0 zip.
 

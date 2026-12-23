@@ -15,7 +15,7 @@ The scene, the counts and a watertight print tile come back in one object (abrid
 - [Getting started](Getting-Started): install the plugin or the skills, what `pw.py` needs, the first commands.
 - [The skills](The-Skills): what each of the seven skills owns and how often each fired in tests.
 - [Commands](Commands): the `pw.py` commands in use, with real output, including the AI-video commands (`crowd`, `duel`, `turnaround`, `mark`, `lineup`, `match`), game sprites (`spritecam`, `sprite`), scene illustrations (`framecam`, `scene`) and topology checks.
-- [Command list](Command-List): every command of `pw.py` 1.3.0 with its options, from the tool's own help.
+- [Command list](Command-List): every command of `pw.py` 1.3.2 with its options, from the tool's own help.
 - [How checks decide](How-Checks-Decide): the targets, their budgets and sources, pass, warn and fail.
 - [The asset contract](The-Asset-Contract): the folder and `manifest.json` other plugins read.
 - [Errors and edge cases](Errors-and-Edge-Cases): every error a run showed, exit codes, known limits.
@@ -24,7 +24,7 @@ The scene, the counts and a watertight print tile come back in one object (abrid
 - [FAQ](FAQ): Blender, GPUs, MCP servers, licences, Google tiles, other operating systems.
 - [Development](Development): tests, CI, how a release is made.
 
-Elsewhere: the [README](https://github.com/m4bwav/polywright#readme), the [CHANGELOG](https://github.com/m4bwav/polywright/blob/main/CHANGELOG.md), the [releases](https://github.com/m4bwav/polywright/releases) and the [issues](https://github.com/m4bwav/polywright/issues). The current release is 1.3.0 (2026-12-23): `partdiff` shows what changed between two versions of a model, and `gen --workflow` puts every value of an editor file on its own input ([versions](Versions-and-Upgrading)).
+Elsewhere: the [README](https://github.com/m4bwav/polywright#readme), the [CHANGELOG](https://github.com/m4bwav/polywright/blob/main/CHANGELOG.md), the [releases](https://github.com/m4bwav/polywright/releases) and the [issues](https://github.com/m4bwav/polywright/issues). The current release is 1.3.2 (2026-12-23). New since 1.3.0: `partdiff` shows what changed between two versions of a model, and `gen --workflow` puts every value of an editor file on its own input ([versions](Versions-and-Upgrading)).
 
 ## Works with other plugins
 

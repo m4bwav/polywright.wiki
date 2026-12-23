@@ -21,7 +21,7 @@ The README's fountain, as run:
 1. A reference image from an image model on white, flat light, three-quarter view (the polywright-references skill has the prompt).
 2. `pw.py gen --image ref.png --out raw.glb --seed 7`: Hunyuan3D-2 on ComfyUI in about 100 seconds, 405,434 triangles, 3,048 non-manifold edges.
 3. `pw.py convert raw.glb game.glb --size-m 1.0 --ground --center --max-tris 15000 --uv`: 14,998 triangles, then `check --target game-roblox --real-size-m 1.0` passed.
-4. `pw.py printable raw.glb print.stl --size-mm 80 --size-axis height`: one watertight 80 mm solid of 45.8 cm3.
+4. `pw.py printable raw.glb print.stl --size-mm 80 --size-axis height`: one watertight 80 mm solid of 45.8 cm3. (Run before 1.3.1, when the flat base's 0.6 mm came off the height. Now the print is 80 mm high after that cut, so it is a little larger.)
 5. `pw.py 3mf print.stl --out print.3mf`; Bambu Studio's CLI re-exported it with "Success."
 
 ## TRELLIS.2 and Pixal3D from ComfyUI's template

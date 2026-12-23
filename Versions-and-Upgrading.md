@@ -2,6 +2,8 @@ All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/rele
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 1.3.2 | 2026-12-23 | `critique` counts its rounds for one set of reference pictures and refuses to go on with others in the same folder |
+| 1.3.1 | 2026-12-23 | `printable` keeps the height asked for: before, the flat base's 0.6 mm came off it |
 | 1.3.0 | 2026-12-23 | `partdiff` compares a model with its last version part by part; `gen --workflow` puts every value of an editor file on its own input, `--unset`; the background cut-out uses a model that may be used commercially; five commands exit 1 when a check failed |
 | 1.2.0 to 1.2.3 | 2026-12-13 to 2026-12-22 | `gen` waits for a busy ComfyUI and reports lost jobs; notes on mechanical limbs, on texture maps from a photo and on the licence of the TRELLIS.2 template |
 | 1.0.0 to 1.1.1 | 2026-12-05 to 2026-12-13 | commands, recipes and references declared stable; toon material script; add-on parts for a model that exists; vehicles players ride |

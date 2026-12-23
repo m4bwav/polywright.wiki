@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pw.py` 1.3.0, printed from the tool's own help.
+Every command of `pw.py` 1.3.2, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -474,11 +474,13 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
-  --size-mm SIZE_MM
+  --size-mm SIZE_MM     the printed size along --size-axis, flat base included (default 100)
   --size-axis {longest,height,width,depth}
   --wall-mm WALL_MM     thickness given to open surfaces before remeshing
   --voxel-mm VOXEL_MM   remesh voxel; default size/500
   --base-cut-mm BASE_CUT_MM
+                        how much of the underside is cut to a flat base (default 0.6); a height
+                        asked for stays
   --max-tris MAX_TRIS
   --drop DROP           comma-separated name or material substrings to delete first
   --up {z,y}            y: source is Y-up and was not rotated on import
