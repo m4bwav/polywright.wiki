@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pw.py` 1.2.3, printed from the tool's own help.
+Every command of `pw.py` 1.3.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -37,6 +37,7 @@ Every command of `pw.py` 1.2.3, printed from the tool's own help.
 | [`overlaps`](#overlaps) | find intersecting boxes in a scene dump (doors crossed by struts, props in doorways) |
 | [`contacts`](#contacts) | label part pairs intersecting, contact, near-gap or disjoint (trimesh, manifold3d) |
 | [`compare`](#compare) | model vs reference mesh: Chamfer, Hausdorff-99, volume IoU (trimesh, manifold3d) |
+| [`partdiff`](#partdiff) | two versions of one model, part by part: what changed, and exit 1 when a part outside --allow-change did (no Blender for .glb) |
 | [`critique`](#critique) | region-by-region diff of a model's renders against reference images, worst regions first, fix rounds capped in a ledger |
 | [`texture`](#texture) | quick height, normal and roughness maps from a photo |
 | [`uvpad`](#uvpad) | check, and with --out fill, the gutter around UV islands so seams do not bleed at lower mips |
@@ -674,7 +675,7 @@ options:
   --add-source ADD_SOURCE
   --what WHAT
   --author AUTHOR
-  --licence LICENCE
+  --licence LICENCE     of the source, or of the tool when no source is added
   --add-output ADD_OUTPUT
   --target TARGET
   --inspect             record tris, size and watertightness of the output
@@ -831,7 +832,7 @@ Image to 3D with Hunyuan3D-2 on ComfyUI
 usage: pw.py gen [-h] --image IMAGE [--left LEFT] [--back BACK] [--right RIGHT] --out OUT
                  [--host HOST] [--ckpt CKPT] [--turbo] [--steps STEPS] [--octree OCTREE]
                  [--seed SEED] [--no-prep] [--timeout TIMEOUT] [--workflow WORKFLOW]
-                 [--save-api SAVE_API] [--set SET]
+                 [--save-api SAVE_API] [--set SET] [--unset NODE.input]
 
 options:
   -h, --help           show this help message and exit
@@ -844,16 +845,18 @@ options:
   --ckpt CKPT
   --turbo
   --steps STEPS
-  --octree OCTREE
-  --seed SEED
+  --octree OCTREE      default 256
+  --seed SEED          with --workflow it goes into every seed input
   --no-prep
   --timeout TIMEOUT    seconds from the start of the job; time behind other jobs is not counted
-  --workflow WORKFLOW  any ComfyUI workflow in API format (TRELLIS.2, Pixal3D, ...) instead of the
-                       built-in Hunyuan3D-2 graph
+  --workflow WORKFLOW  any ComfyUI workflow (TRELLIS.2, Pixal3D, ...) instead of the built-in
+                       Hunyuan3D-2 graph: API format, or as the editor saved it when it has no
+                       subgraph
   --save-api SAVE_API  also write the graph as sent (API format), e.g. after converting a UI
                        workflow
   --set SET            NODE.input=VALUE (node id or class_type; @file uploads an image);
                        repeatable
+  --unset NODE.input   take an optional input away, e.g. a view you have no picture of; repeatable
 ```
 
 </details>
@@ -1112,6 +1115,34 @@ options:
   --max-h99-rel MAX_H99_REL
                         exit 1 above this share of the ref's box diagonal
   --min-iou MIN_IOU     exit 1 under this IoU
+```
+
+</details>
+
+## partdiff
+
+Two versions of one model, part by part: what changed, and exit 1 when a part outside --allow-change did (no Blender for .glb)
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pw.py partdiff [-h] [--allow-change PART] [--allow-remove PART] [--tol TOL]
+                      [--min-tris-ratio MIN_TRIS_RATIO]
+                      before after
+
+positional arguments:
+  before
+  after
+
+options:
+  -h, --help            show this help message and exit
+  --allow-change PART   a part this edit may change or add; exact name or a pattern (leg_*);
+                        repeat. Without it any part may change
+  --allow-remove PART   a part this edit may remove; a removal always fails otherwise
+  --tol TOL             how far two points may differ and still be the same, in model units
+                        (default 4e-6 of the largest coordinate: 7 microns on a 1.8 m bench)
+  --min-tris-ratio MIN_TRIS_RATIO
+                        warn when a changed part keeps less than this share of its triangles
 ```
 
 </details>
