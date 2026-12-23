@@ -1,4 +1,4 @@
-These errors were rechecked on 2026-10-26 against the published 0.5.1 release zip ([saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-26-wiki-verify-0.5.1.out.txt)). `pw.py` never prints a bare traceback: an unexpected exception becomes `{"ok": false, "error": "<Type>: <message>"}` with exit code 1.
+These errors were rechecked on 2026-12-23 against the published 1.3.0 release zip ([saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-12-23-wiki-verify-1.3.0.out.txt)). `pw.py` never prints a bare traceback: an unexpected exception becomes `{"ok": false, "error": "<Type>: <message>"}` with exit code 1.
 
 ## A file that is not there
 
@@ -183,7 +183,7 @@ python pw.py turnaround figure.stl --out turn2 --views top
 {
  "ok": false,
  "error": "ValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)",
- "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 2841, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 2131, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
+ "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 3642, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 2663, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
  "action": "turnaround",
  "blender": "5.2.1 LTS",
  "seconds": "<s>"
@@ -235,7 +235,7 @@ Exit code 2. An unknown pass (`mist` is a `crowd` pass, not a `scene` one) and a
 
 A failed check exits 1 with `status: fail`; see [How checks decide](How-Checks-Decide#reading-a-result).
 
-## Known limits in 0.5.1
+## Known limits
 
 - `check` measures wall thickness and topology only when Blender is found; otherwise `min_feature` is `unchecked` with "needs Blender". With `--no-thickness` it is `unchecked` with "skipped (--no-thickness)" (0.2.0 said "needs Blender" there too).
 - Blender-backed `inspect` uses `watertight` for edge closure on welded positions, independently of face orientation or self-intersections. A box with one flipped triangle has zero boundary/non-manifold edges and three winding mismatches. `inside_out` uses signed volume per object and can miss that triangle. Use `--topology` (`winding_mismatch`) and `convert --fix-winding`; the game, web and AR checks warn too ([Commands](Commands#flipped-faces-and-topology)). The texel-spread limit of 2.5 is uncalibrated.

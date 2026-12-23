@@ -2,6 +2,14 @@ All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/rele
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 1.3.0 | 2026-12-23 | `partdiff` compares a model with its last version part by part; `gen --workflow` puts every value of an editor file on its own input, `--unset`; the background cut-out uses a model that may be used commercially; five commands exit 1 when a check failed |
+| 1.2.0 to 1.2.3 | 2026-12-13 to 2026-12-22 | `gen` waits for a busy ComfyUI and reports lost jobs; notes on mechanical limbs, on texture maps from a photo and on the licence of the TRELLIS.2 template |
+| 1.0.0 to 1.1.1 | 2026-12-05 to 2026-12-13 | commands, recipes and references declared stable; toon material script; add-on parts for a model that exists; vehicles players ride |
+| 0.9.0 to 0.9.2 | 2026-12-05 | `specs` checks a model against sourced real measurements |
+| 0.8.0 | 2026-12-04 | `contacts` labels every pair of parts as touching, apart or intersecting |
+| 0.7.0 | 2026-12-03 | `exposure` checks the brightness of renders and frames |
+| 0.6.0 to 0.6.34 | 2026-11-09 to 2026-12-03 | `inspect --interior` and `--skin`, `convert --drop-interior` and `--clean-first`, `critique`, `camplan`, `normalize`, `uvpad`, `overlaps`, `snap`, `light`, `render --views auto:N`, `manifest --verify`; a volume script for Blender |
+| 0.5.2, 0.5.3 | 2026-11-01, 2026-11-02 | notes on animation clips and on Blender 5 scripts |
 | 0.5.1 | 2026-10-26 | crowd refusal messages restore `--size` and `--frames`; README counts, eval history, CI and video dependencies corrected; CHANGELOG records PR #34 under 0.5.0 and 0.3.0 as untagged; duel and inspect result semantics documented without API changes |
 | 0.5.0 | 2026-10-24 (tagged 2026-10-26) | scene illustrations from a model: `framecam` searches perspective cameras against screen rules, `scene` renders clay, beauty, depth, normal, id and line passes through one preset with `scene.json`; `crowd` side B can differ from side A (`--jitter-b`, `--kit-b`, `--scale-b`, `--stagger-b`); `crowd`'s `next` hint names only the passes written; exact-colour crowd masks and `texture --delight` |
 | 0.4.0 | 2026-10-23 (released 2026-10-24) | game sprites from a model: `spritecam` fits an orthographic sprite camera from a registry's ground diamonds, `sprite` renders a model through it; `crowd --passes mist` and `--scatter`; `inspect --topology`, topology rows in `check` for game, web and AR targets, `convert --fix-winding`; `crowd` and `duel` videos through Blender's own FFmpeg when ffmpeg is missing; Blender API traps and two recipe files (scenes, physics) in polywright-blender, topology rules in polywright-finish |
@@ -11,6 +19,15 @@ All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/rele
 | 0.1.2 | 2026-10-11 | `printable` no longer crushes an open surface lying on the ground; its planar dissolve takes seconds and is kept only when it watertightly halves the faces; `gen --workflow` takes editor-format workflows and ComfyUI templates as they are, prints ComfyUI's `node_errors` when a graph is rejected, and has `--save-api`; `--version` prints the real version |
 | 0.1.1 | 2026-10-11 | skill descriptions say when to fire (trigger tests went from 17 to 23 of 28); `printable` merges coplanar faces after the remesh; `--no-planar` |
 | 0.1.0 | 2026-10-11 | first release: seven skills and `pw.py` |
+
+## From 1.2 to 1.3.0
+
+- A script that ran `overlaps`, `lods`, `crowd`, `duel` or `lineup` and looked only at the exit code can now see a failure that was hidden before.
+- A model that you made with `gen --workflow` from an editor file may have used other values than the file shows. Compare its `.gen.json`, or make it again.
+- If rembg cut out the background of a picture for `gen`, look which model it used: since rembg 2.0.80 its default is for non-commercial use only. `gen` names its model now.
+- A shell loop over files works: ffmpeg no longer takes the list as key presses.
+
+Each version's full notes are in the [CHANGELOG](https://github.com/m4bwav/polywright/blob/main/CHANGELOG.md).
 
 ## From 0.5.0 to 0.5.1
 

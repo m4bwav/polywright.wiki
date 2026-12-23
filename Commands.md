@@ -1,10 +1,10 @@
-The `pw.py` commands of 0.5.1 with output rechecked on 2026-10-26 against the published [0.5.1 release zip](https://github.com/m4bwav/polywright/releases/tag/v0.5.1), on Windows 11 with Blender 5.2.1 (the [verification program](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-26-wiki-verify.py) and its [saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-26-wiki-verify-0.5.1.out.txt)). Each command prints one JSON object. Timings are replaced with `"<s>"`. The examples build on each other: `place` makes `park/`, which the later commands read. The test meshes in the later sections (a block, a leaning box, a box figure, a spear, a box with a flipped face) are small files the program writes first, and the sprite and scene examples build their `.blend` files with `pw.py bpy`.
+The `pw.py` commands with output from the published [1.3.0 release zip](https://github.com/m4bwav/polywright/releases/tag/v1.3.0), rerun on 2026-12-23 on Windows 11 with Blender 5.2.1 (the [verification program](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-10-26-wiki-verify.py) and its [saved output](https://github.com/m4bwav/polywright/blob/main/ai-docs/notes/2026-12-23-wiki-verify-1.3.0.out.txt)). Each command prints one JSON object. Timings are replaced with `"<s>"`. The examples build on each other: `place` makes `park/`, which the later commands read. The test meshes in the later sections (a block, a leaning box, a box figure, a spear, a box with a flipped face) are small files the program writes first, and the sprite and scene examples build their `.blend` files with `pw.py bpy`.
 
 Exit codes: 0 when the command did what it was asked, 1 when it failed or a check failed, 2 for a usage error (a bad argument, an unknown target). `ok: false` always comes with an `error` or a list of `problems`.
 
-In 0.5.1, crowd size-refusal messages again name `--size` and `--frames`. Other result fields and geometry are unchanged. The 0.5.1 repository suite passed all 69 tests, including the result-contract regressions.
+Not every command has a section here. The [command list](Command-List) has all 38 with their options, among them `contacts`, `compare`, `critique`, `specs`, `normalize`, `camplan`, `exposure`, `uvpad`, `light`, `snap`, `skin-fix` and `overlaps`.
 
-Commands new in 0.5.0: [framecam](#framecam) and [scene](#scene) (scene illustrations from a model). Changed in 0.5.0: [crowd](#two-different-sides) lets side B differ from side A, and its `next` hint names only the passes written. [Texture --delight](#taking-out-baked-light) and [exact mask colours](#mask-colours) also shipped in 0.5.0; 0.5.1 corrects their CHANGELOG placement.
+New in 1.3.0: [partdiff](#partdiff). Since 1.3.0 `overlaps`, `lods`, `crowd`, `duel` and `lineup` exit with code 1 when a check failed or a file they were asked for was not written.
 
 New in 0.4.0: [spritecam](#spritecam) and [sprite](#sprite) (game sprites from a model), [inspect --topology](#flipped-faces-and-topology) with its `check` rows and `convert --fix-winding`, crowd's [Mist pass](#mist-beside-depth) and [reserves](#reserves-behind-the-lines). New in 0.3.0: [duel](#duel). 0.3.0 was never tagged; its changes first shipped in the 0.4.0 zip.
 
@@ -206,7 +206,7 @@ python pw.py place --bbox 40.0000,-75.0000,40.0010,-74.9987 --dem flat --res 2 -
    "ok": true,
    "solver": "EXACT (MANIFOLD dropped operands)+voxel",
    "watertight": true,
-   "tris": 451640,
+   "tris": 453884,
    "error": null,
    "non_manifold_edges": 0,
    "boundary_edges": 0
@@ -269,6 +269,9 @@ python pw.py inspect park/scene.glb --fast
  ],
  "armatures": 0,
  "actions": 0,
+ "bones": [],
+ "fps": 24.0,
+ "clips": {},
  "cameras": 0,
  "lights": 0,
  "unapplied_scale": [],
@@ -435,6 +438,9 @@ python pw.py inspect flipped.glb --topology
  ],
  "armatures": 0,
  "actions": 0,
+ "bones": [],
+ "fps": 24.0,
+ "clips": {},
  "cameras": 0,
  "lights": 0,
  "unapplied_scale": [],
@@ -1136,6 +1142,20 @@ python pw.py convert park/scene.glb park/roblox.glb --join --uv --max-tris 5000
   "hierarchy flattened, transforms applied, non-mesh objects removed",
   "Smart UV Project on 1 object(s)"
  ],
+ "topology": {
+  "before": {
+   "faces": 6196,
+   "boundary_edges": 332,
+   "non_manifold_edges": 0,
+   "components": 5
+  },
+  "after": {
+   "faces": 5000,
+   "boundary_edges": 358,
+   "non_manifold_edges": 0,
+   "components": 5
+  }
+ },
  "ok": true,
  "action": "convert",
  "blender": "5.2.1 LTS",
@@ -1650,7 +1670,7 @@ The manifest's `reviews` afterwards:
    "render": "turn/sheet.png",
    "verdict": "good: front, three-quarter and back read",
    "by": "agent",
-   "date": "2026-10-26"
+   "date": "2026-12-23"
   }
  ]
 }
@@ -1727,6 +1747,11 @@ python pw.py texture bricks.png --out tex --seamless
   "normal": "tex\\bricks_normal_opengl.png",
   "roughness": "tex\\bricks_roughness.png"
  },
+ "seam_rank": {
+  "h": 98.4,
+  "v": 98.4,
+  "warning": "the wrap edge is among the sharpest jumps in the image: it will show a seam when tiled; try --seamless"
+ },
  "convention": "opengl",
  "note": "luminance-derived approximations (the classic CrazyBump trick), fine for props and terrain, wrong for measured materials; OpenGL = glTF, Blender, Unity; DirectX = Unreal"
 }
@@ -1750,6 +1775,11 @@ python pw.py texture lit.png --out lit --delight
   "height": "lit\\lit_height.png",
   "normal": "lit\\lit_normal_opengl.png",
   "roughness": "lit\\lit_roughness.png"
+ },
+ "seam_rank": {
+  "h": 93.8,
+  "v": 93.8,
+  "warning": "the wrap edge is among the sharpest jumps in the image: it will show a seam when tiled; try --seamless"
  },
  "convention": "opengl",
  "note": "luminance-derived approximations (the classic CrazyBump trick), fine for props and terrain, wrong for measured materials; OpenGL = glTF, Blender, Unity; DirectX = Unreal"
@@ -2244,7 +2274,7 @@ python pw.py turnaround figure.stl --out turn2 --views top
 {
  "ok": false,
  "error": "ValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)",
- "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 2841, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 2131, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
+ "trace": "Traceback (most recent call last):\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 3642, in main\n    res = ACTIONS[action](params)\n  File \"plugin\\skills\\polywright\\scripts\\pw_bpy.py\", line 2663, in act_turnaround\n    raise ValueError(\"unknown view %s (known: %s)\" % (v, \", \".join(TURN_AZ)))\nValueError: unknown view top (known: front, 3q, side, 3q_back, back, 3q_left, left)\n",
  "action": "turnaround",
  "blender": "5.2.1 LTS",
  "seconds": "<s>"
@@ -3078,7 +3108,119 @@ Exit code 2.
 
 ## gen
 
-`gen` sends images to a ComfyUI host. The built-in graph is Hunyuan3D-2 (`--image` for one view, plus `--left`, `--back`, `--right` for multi-view); `--workflow FILE` runs any other workflow, in API format or as saved by ComfyUI's editor (a template file works as is). Every run writes `<out>.gen.json` with the host, model, seed and a licence note. The wiki's program cannot run it (it needs a GPU host); runs from the development log are described in [Recipes](Recipes#from-a-photo-to-a-game-prop-and-a-print), and its failure output is on [Errors and edge cases](Errors-and-Edge-Cases#no-comfyui-host).
+`gen` sends images to a ComfyUI host. The built-in graph is Hunyuan3D-2 (`--image` for one view, plus `--left`, `--back`, `--right` for multi-view). `--workflow FILE` runs any other workflow, in API format or as ComfyUI's editor saved it, when it has no subgraph. `--set NODE.input=value` changes a value, and `--unset NODE.input` (1.3.0) takes an optional input away, such as a view you have no picture of. Before 1.3.0 some values of an editor file were lost or landed on the wrong input (593 of 5,062 in 34 public templates), so a model made from such a file with an older version may have used other settings than the file shows.
+
+The background is cut out when rembg is installed, since 1.3.0 with BiRefNet lite (MIT) or U2-Net (Apache-2.0). Before, `gen` took rembg's own default, which is licensed for non-commercial use only since rembg 2.0.80.
+
+Every run writes `<out>.gen.json` with the host, the models, the seed, the steps, the values you set and a licence note. The wiki's program cannot run it (it needs a GPU host); runs from the development log are described in [Recipes](Recipes#from-a-photo-to-a-game-prop-and-a-print), and its failure output is on [Errors and edge cases](Errors-and-Edge-Cases#no-comfyui-host).
+
+## partdiff
+
+New in 1.3.0. `partdiff OLD NEW` lists what changed between two versions of a model, part by part. It is for the moment after an agent fixed one part by rerunning its build script: did anything else move? Name the parts that may change with `--allow-change` (a name or a pattern like `leg_*`, repeatable); any other change exits 1, and so does a removed part unless `--allow-remove` names it. `.glb` and `.gltf` files need no Blender.
+
+Here one leg of a stool was to be shortened. The script moved the seat too:
+
+```sh
+python pw.py partdiff stool_v1.glb stool_v2.glb --allow-change "leg_*"
+```
+
+prints:
+
+```json
+{
+ "ok": false,
+ "read_with": "stdlib",
+ "tol": 1.9600000381469727e-06,
+ "scope": [
+  "leg_*"
+ ],
+ "parts": [
+  5,
+  5
+ ],
+ "unchanged": 3,
+ "changed": [
+  {
+   "part": "leg_1",
+   "what": [
+    "geometry"
+   ],
+   "max": [
+    [
+     -0.13,
+     0.45,
+     -0.13
+    ],
+    [
+     -0.13,
+     0.4,
+     -0.13
+    ]
+   ]
+  },
+  {
+   "part": "seat",
+   "what": [
+    "geometry"
+   ],
+   "min": [
+    [
+     -0.2,
+     0.43,
+     -0.2
+    ],
+    [
+     -0.2,
+     0.45,
+     -0.2
+    ]
+   ],
+   "max": [
+    [
+     0.2,
+     0.47,
+     0.2
+    ],
+    [
+     0.2,
+     0.49,
+     0.2
+    ]
+   ]
+  }
+ ],
+ "added": [],
+ "removed": [],
+ "errors": [
+  {
+   "part": "seat",
+   "code": "outside_scope",
+   "what": [
+    "geometry"
+   ]
+  }
+ ],
+ "warnings": [
+  {
+   "part": "leg_2",
+   "code": "allowed_but_unchanged"
+  },
+  {
+   "part": "leg_3",
+   "code": "allowed_but_unchanged"
+  },
+  {
+   "part": "leg_4",
+   "code": "allowed_but_unchanged"
+  }
+ ],
+ "next": "restore the listed parts from the previous version, or name them with --allow-change / --allow-remove if the change was meant"
+}
+```
+
+Exit code 1.
+
+Parts are named by their glTF nodes (objects in Blender). Vertex order, split seams and a new export do not count as changes. It does not compare skin weights, animation or morph targets, and it cannot say whether a change is good.
 
 ## union and doctor
 

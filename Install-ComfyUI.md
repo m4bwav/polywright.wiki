@@ -42,7 +42,7 @@ Not tested on Linux; follow the manual install at <https://docs.comfy.org/instal
 
 1. In ComfyUI, open **Templates** (the menu, or the template browser on the left) and pick the 3D category.
 2. Choose TRELLIS.2 or Pixal3D. ComfyUI lists the model files the template needs and offers to download them.
-3. Save the workflow in API format (**Export (API)**) and pass it to `pw.py gen --workflow`.
+3. Save the workflow, in the editor's format or in API format (**Export (API)**), and pass it to `pw.py gen --workflow`. A workflow with subgraphs has to be exported in API format.
 
 That is how both models were run for polywright. `pw.py gen` without `--workflow` uses Hunyuan3D-2's nodes.
 

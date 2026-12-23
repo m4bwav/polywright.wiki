@@ -85,7 +85,7 @@ Exit code 1.
 | `units` | m; print targets are in mm |
 | `up` | +Z in .blend, +Y in glTF |
 | `sources` | what, url, author, licence, retrieved |
-| `tools` | name and version of every tool or AI model that made a part (`--add-tool`, `--tool-version`) |
+| `tools` | name and version of every tool or AI model that made a part (`--add-tool`, `--tool-version`, `--licence`) |
 | `outputs` | path, target, sha256, bytes, added, and inspect figures |
 | `reviews` | render, verdict, by, date (written by `manifest --review` since 0.2.0) |
 | `status` | brief, references, blockout, model, review, delivered |

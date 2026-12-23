@@ -181,6 +181,11 @@ python pw.py texture bricks.png --out tex --seamless
   "normal": "tex\\bricks_normal_opengl.png",
   "roughness": "tex\\bricks_roughness.png"
  },
+ "seam_rank": {
+  "h": 98.4,
+  "v": 98.4,
+  "warning": "the wrap edge is among the sharpest jumps in the image: it will show a seam when tiled; try --seamless"
+ },
  "convention": "opengl",
  "note": "luminance-derived approximations (the classic CrazyBump trick), fine for props and terrain, wrong for measured materials; OpenGL = glTF, Blender, Unity; DirectX = Unreal"
 }
