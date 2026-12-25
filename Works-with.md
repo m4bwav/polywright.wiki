@@ -1,5 +1,15 @@
 polywright works on its own. These plugins either call it or are called by it. For each one, this page covers what passes between them, an example, and when the pair is worth having.
 
+## pixelwright
+
+[pixelwright](https://github.com/m4bwav/pixelwright): `pw.py directions` renders a unit in every facing; `pxw.py rendersheet` makes the pixel art sheet.
+
+**Handoff.** A folder with the renders and `directions.json` (canvas, scale, pivot, facings, part colours).
+
+**Example.** [A unit in every direction](Recipes#a-unit-in-every-direction).
+
+**Use both when** a 2D game's unit has to turn or walk in eight facings and must stay the same unit.
+
 ## artwright
 
 [artwright](https://github.com/m4bwav/artwright): Concept art and turnarounds go to artwright-judge, and renders are checked against artwright's coverage floor.

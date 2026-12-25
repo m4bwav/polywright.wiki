@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `pw.py` 1.3.2, printed from the tool's own help.
+Every command of `pw.py` 1.4.0, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
@@ -12,6 +12,7 @@ Every command of `pw.py` 1.3.2, printed from the tool's own help.
 | [`snap`](#snap) | raycast hardpoint markers onto a model's surface |
 | [`spritecam`](#spritecam) | fit a game's orthographic sprite camera from ground diamonds (groundBase corners) in a JSON file |
 | [`sprite`](#sprite) | render a model through a sprite camera: beauty, clay, depth, normal, id, pos, line passes, loop frames, groundBase |
+| [`directions`](#directions) | render a model turned to N facings (and loop frames) under one fixed camera and sun: beauty, id, shadow, normal passes for a sprite sheet |
 | [`framecam`](#framecam) | grid-search perspective cameras that put named points in screen boxes and keep text bands clear |
 | [`scene`](#scene) | render a scene illustration's passes through a perspective camera preset: clay, beauty, depth, normal, id, line, scene.json |
 | [`match`](#match) | render a model from an existing picture's camera (RGBA), paste it in, write a blend mask |
@@ -250,6 +251,64 @@ options:
   --pos-extent POS_EXTENT
                         pos pass: object coordinates in [-e, e] m map to 0..1
   --no-line             skip the line-art pass
+  --gpu
+  --timeout TIMEOUT
+```
+
+</details>
+
+## directions
+
+Render a model turned to N facings (and loop frames) under one fixed camera and sun: beauty, id, shadow, normal passes for a sprite sheet
+
+<details><summary>Usage and options</summary>
+
+```text
+usage: pw.py directions [-h] --out OUT [--directions DIRECTIONS] [--offset-deg OFFSET_DEG]
+                        [--front {-y,y,x,-x}] [--canvas CANVAS] [--scale SCALE]
+                        [--px-per-m PX_PER_M] [--elevation ELEVATION] [--camera CAMERA]
+                        [--sun-dir SUN_DIR] [--passes PASSES] [--frames FRAMES] [--clip CLIP]
+                        [--frame-range FRAME_RANGE] [--parts PARTS] [--pivot PIVOT]
+                        [--ground GROUND] [--pad PAD] [--samples SAMPLES] [--hide HIDE] [--gpu]
+                        [--timeout TIMEOUT]
+                        file
+
+positional arguments:
+  file                  the model; a .blend keeps its scene properties sprite_parts and loop
+
+options:
+  -h, --help            show this help message and exit
+  --out OUT             output folder (images and directions.json)
+  --directions DIRECTIONS
+                        facings over the full circle, clockwise from north (away from the camera)
+  --offset-deg OFFSET_DEG
+                        first facing; 45 with --directions 4 gives the isometric diagonals
+  --front {-y,y,x,-x}   the model's front axis in Blender (a glTF's front lands on -y)
+  --canvas CANVAS       sprite size in game pixels, N or WxH; one fit serves every facing and
+                        frame
+  --scale SCALE         render pixels per game pixel
+  --px-per-m PX_PER_M   fixed game pixels per metre, so a set of units shares one scale (default:
+                        fill the canvas)
+  --elevation ELEVATION
+                        camera angle above the ground in degrees (default 45; 30 is the 2:1
+                        isometric angle, 90 straight down)
+  --camera CAMERA       camera.json from pw.py spritecam: takes its elevation, scale and sun
+  --sun-dir SUN_DIR     X,Y,Z towards the sun (x right, y away from the camera, z up; default
+                        upper left)
+  --passes PASSES       comma list: beauty, clay, id, shadow, normal
+  --frames FRAMES       animation frames per facing, from the scene's loop property or its
+                        keyframes
+  --clip CLIP           which animation to play when the file has several (walk, idle); all plays
+                        every one together
+  --frame-range FRAME_RANGE
+                        FIRST,LAST keyframes to sample (default: the clip's whole range)
+  --parts PARTS         comma list of NAME=PREFIX object-name prefixes for the id pass (default:
+                        the scene's sprite_parts)
+  --pivot PIVOT         the turning axis: centre (of the bounds), origin, or X,Y in metres
+  --ground GROUND       ground height in metres (default: the model's lowest point)
+  --pad PAD             clear pixels around the largest facing (an outline needs 1)
+  --samples SAMPLES
+  --hide HIDE           comma list of object-name prefixes left out
   --gpu
   --timeout TIMEOUT
 ```

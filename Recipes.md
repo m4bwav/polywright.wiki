@@ -108,6 +108,25 @@ python pw.py spritecam registry.json --like sawmill --out camera.json
 python pw.py sprite model.blend --camera camera.json --out renders/L1 --scale 10.6667
 ```
 
+## A unit in every direction
+
+For a 2D game whose units turn: `pw.py directions` turns the model under one fixed camera and sun, so light, scale and the pivot's pixel are the same in every image. New in 1.4.0.
+
+<!-- snippets: skip (needs Blender) -->
+```sh
+python pw.py bpy examples/tank.py -- /full/path/tank.blend
+python pw.py directions tank.blend --out renders --directions 8 --canvas 64
+```
+
+1. The first line builds the example model. Your own `.blend`, GLB or FBX goes straight into the second; its front should face -Y in Blender (`--front` for another axis).
+2. The folder holds `beauty_N_000.png` and so on (facing, frame), the parts in flat colours (`id_`), the shadow alone (`shadow_`, on its own canvas) and `directions.json`.
+3. `--elevation 30 --directions 4 --offset-deg 45` fits 2:1 isometric tiles. `--camera camera.json` takes a game's own angle from [spritecam](Commands#spritecam).
+4. `--frames 6 --clip Walk` renders an animation clip. A file with several clips is refused until one is named.
+5. Give a set of units one `--px-per-m`, so that a truck stays larger than a car.
+6. Pixel art: [pixelwright](https://github.com/m4bwav/pixelwright/wiki/Recipes#a-3d-model-in-every-direction)'s `rendersheet` turns the folder into one sheet.
+
+![the example tank as pixel art](https://raw.githubusercontent.com/wiki/m4bwav/pixelwright/images/recipes/rendersheet-tank.png)
+
 ## A scene illustration from a model
 
 A loading screen, key art or cover around a model that already exists, made the same way: the scene is built in Blender and the image model paints it (0.5.0, made for a loading-screen illustration around a mill model).
