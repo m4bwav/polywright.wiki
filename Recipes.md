@@ -152,6 +152,30 @@ python pw.py inspect model.glb --topology
 python pw.py convert model.glb fixed.glb --fix-winding
 ```
 
+## A long animation that can be stopped
+
+Since 1.5.0. Both scripts are in `skills/polywright-blender/scripts`. Bake simulations first.
+
+```sh
+python render_lots.py film.blend --out frames
+```
+
+```text
+{"ok": true, "out": "frames", "rendered": 6, "processes": 1, "black_retries": 0, "failed": {}, "warnings": [], "preview": "frames/preview.ffconcat", "start": 1, "end": 6, "complete": 6, "first_pass_seconds": 22.1, "seconds": 24.3}
+```
+
+Exit code 0. This is the last line of a run on a six-frame test scene, with `--max-black 1` because the scene has a black background, and with the folder paths shortened.
+
+Every 4th frame comes first, so `ffplay frames/preview.ffconcat` plays the whole film coarsely early on. Stop it at any time and run the same line again: finished frames stay. If you change the samples or the file, it stops and changes nothing until you add `--keep` or `--redo`.
+
+At 16 samples or fewer, `temporal_clean.py` takes flicker out after Cycles' own denoiser. Render multilayer EXR with the Depth and Vector passes and `cycles.use_animated_seed` on, then:
+
+```sh
+blender -b film.blend --python temporal_clean.py -- --in frames --out clean
+```
+
+It came 1.1 to 3.1 dB closer to a clean render at 4 samples and 0.6 dB at 16. At 64 samples it makes the picture worse.
+
 ## Your own Blender script
 
 `hello_bpy.py`:

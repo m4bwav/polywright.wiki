@@ -1,1 +1,1 @@
-This wiki describes polywright 1.3.0 and was last updated on 2026-12-25. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/polywright/issues). The [command list](Command-List) is from 1.4.0.
+This wiki describes polywright 1.5.0 and was last updated on 2026-12-25. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/polywright/issues). The [command list](Command-List) is from 1.5.0.
