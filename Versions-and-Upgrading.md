@@ -2,6 +2,7 @@ All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/rele
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 1.7.0 | 2026-12-25 | a recipe for soil that gives way round leaves, twigs and other thin things ([bpy-recipes-props.md](https://github.com/m4bwav/polywright/blob/main/skills/polywright-blender/references/bpy-recipes-props.md)); `camplan` keeps a frame rate like 23.976 (it was cut to 23); its `camera.json` can be the listener of `sfx.py scene` in sfxwright 0.36 |
 | 1.6.0 | 2026-12-25 | `camplan` pulls focus and says how blurred the framed subject is; `camplan --blend` without a room starts from an empty scene |
 | 1.5.0 | 2026-12-25 | polywright-blender gets `render_lots.py` for long animations and `temporal_clean.py` against flicker at few samples ([recipe](Recipes#a-long-animation-that-can-be-stopped)), and a tested first-person camera recipe |
 | 1.4.0 | 2026-12-25 | `directions` renders a model in any number of facings for a 2D game ([recipe](Recipes#a-unit-in-every-direction)); `inspect` and `check` no longer count the bone sphere of a rigged glTF, so its height is right |

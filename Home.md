@@ -15,7 +15,7 @@ The scene, the counts and a watertight print tile come back in one object (abrid
 - [Getting started](Getting-Started): install the plugin or the skills, what `pw.py` needs, the first commands.
 - [The skills](The-Skills): what each of the seven skills owns and how often each fired in tests.
 - [Commands](Commands): the `pw.py` commands in use, with real output, including the AI-video commands (`crowd`, `duel`, `turnaround`, `mark`, `lineup`, `match`), game sprites (`spritecam`, `sprite`), scene illustrations (`framecam`, `scene`) and topology checks.
-- [Command list](Command-List): every command of `pw.py` 1.5.0 with its options, from the tool's own help.
+- [Command list](Command-List): every command of `pw.py` 1.7.0 with its options, from the tool's own help.
 - [How checks decide](How-Checks-Decide): the targets, their budgets and sources, pass, warn and fail.
 - [The asset contract](The-Asset-Contract): the folder and `manifest.json` other plugins read.
 - [Errors and edge cases](Errors-and-Edge-Cases): every error a run showed, exit codes, known limits.
