@@ -2,6 +2,7 @@ All releases are on GitHub ([releases](https://github.com/m4bwav/polywright/rele
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 1.6.0 | 2026-12-25 | `camplan` pulls focus and says how blurred the framed subject is; `camplan --blend` without a room starts from an empty scene |
 | 1.5.0 | 2026-12-25 | polywright-blender gets `render_lots.py` for long animations and `temporal_clean.py` against flicker at few samples ([recipe](Recipes#a-long-animation-that-can-be-stopped)), and a tested first-person camera recipe |
 | 1.4.0 | 2026-12-25 | `directions` renders a model in any number of facings for a 2D game ([recipe](Recipes#a-unit-in-every-direction)); `inspect` and `check` no longer count the bone sphere of a rigged glTF, so its height is right |
 | 1.3.2 | 2026-12-23 | `critique` counts its rounds for one set of reference pictures and refuses to go on with others in the same folder |

@@ -1088,7 +1088,7 @@ options:
 
 ## camplan
 
-Timed, overlapping camera moves (dolly, orbit, follow, pan, zoom...) to a per-frame camera, a keyframed Blender camera and a framing check
+Timed, overlapping camera moves (dolly, orbit, follow, pan, zoom...) to a per-frame camera, a keyframed Blender camera and a framing check. Since 1.6.0 also focus: the operation `Focus Pull` (a subject, a point or metres, eased in 1/distance) and `focus` and `f_stop` on the camera; `framing.json` gives the framed subject's blur in pixels
 
 <details><summary>Usage and options</summary>
 
